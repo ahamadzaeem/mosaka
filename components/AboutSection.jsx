@@ -18,9 +18,9 @@ const materialSwatches = [
     fallback: '/images/mat_wood_exact_ref.jpg',
   },
   {
-    id: 'walnut',
-    title: 'Sculpted Walnut Heartwood',
-    subtitle: 'Deep Rich Timber',
+    id: 'emerald-wood',
+    title: 'Emerald Green Wood Grain',
+    subtitle: 'Signature Green Coat',
     image: '/images/mat_2_large.jpg',
     fallback: '/images/mat_2_large.jpg',
   },
