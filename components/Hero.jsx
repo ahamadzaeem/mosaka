@@ -139,9 +139,9 @@ export default function Hero() {
     const st = ScrollTrigger.create({
       trigger: container,
       start: 'top top',
-      end: '+=250%',
+      end: '+=275%',
       pin: true,
-      scrub: 0.1,
+      scrub: 0.2,
       anticipatePin: 1,
       onUpdate: (self) => {
         const targetFrame = Math.min(
