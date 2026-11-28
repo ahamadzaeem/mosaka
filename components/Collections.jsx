@@ -84,8 +84,8 @@ export default function Collections() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 75%',
-            end: 'center 45%',
+            start: 'top 20%',
+            end: 'top -35%',
             scrub: 1,
             invalidateOnRefresh: true,
           },
@@ -145,8 +145,8 @@ export default function Collections() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 80%',
-            end: 'center 45%',
+            start: 'top 25%',
+            end: 'center 25%',
             scrub: 1,
             invalidateOnRefresh: true,
           },
