@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useCart } from '../context/CartContext';
@@ -16,6 +17,7 @@ const materialSwatches = [
     subtitle: 'Deep Smoked Shade',
     image: '/images/mat_1_large.jpg',
     fallback: '/images/mat_wood_exact_ref.jpg',
+    video: '/videos/teak_umber.mp4',
   },
   {
     id: 'emerald-teak',
@@ -23,6 +25,7 @@ const materialSwatches = [
     subtitle: 'Botanical Green Shade',
     image: '/images/mat_2_large.jpg',
     fallback: '/images/mat_2_large.jpg',
+    video: '/videos/teak_emerald.mp4',
   },
   {
     id: 'honey-teak',
@@ -30,12 +33,15 @@ const materialSwatches = [
     subtitle: 'Natural Amber Shade',
     image: '/images/mat_3_large.jpg',
     fallback: '/images/mat_3_large.jpg',
+    video: '/videos/teak_honey.mp4',
   },
 ];
 
 export default function AboutSection() {
   const sectionRef = useRef(null);
-  const { openEnquiry, setNotification } = useCart();
+  const videoRefs = useRef({});
+  const [hoveredId, setHoveredId] = useState(null);
+  const { setNotification } = useCart();
 
   useEffect(() => {
     if (typeof window === 'undefined' || !sectionRef.current) return;
@@ -102,6 +108,26 @@ export default function AboutSection() {
     setTimeout(() => setNotification(null), 3200);
   };
 
+  const handleMouseEnter = (id) => {
+    setHoveredId(id);
+    const vid = videoRefs.current[id];
+    if (vid) {
+      vid.currentTime = 0;
+      const playPromise = vid.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {});
+      }
+    }
+  };
+
+  const handleMouseLeave = (id) => {
+    setHoveredId(null);
+    const vid = videoRefs.current[id];
+    if (vid) {
+      vid.pause();
+    }
+  };
+
   return (
     <section
       id="about"
@@ -130,47 +156,72 @@ export default function AboutSection() {
               At Mosaka Bathware, we believe a basin can be more than a functional element. It can be the defining feature of a space.
             </p>
 
-            <button
-              onClick={() => openEnquiry('MOSAKA Atelier Story & Heritage')}
+            <Link
+              href="/about"
               className="about-text-fade group inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-stone-200 hover:text-gold-300 transition-colors"
             >
               <span>OUR STORY</span>
               <span className="text-stone-300 group-hover:text-gold-300 group-hover:translate-x-1.5 transition-transform duration-300">
                 →
               </span>
-            </button>
+            </Link>
           </div>
 
-          {/* Right: 3 Large Teak Shade Swatches (~58% width, spanning to right margin) */}
+          {/* Right: 3 Large Teak Shade Swatches with Hover-Only Video */}
           <div className="lg:col-span-7 flex flex-col">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
-              {materialSwatches.map((item) => (
-                <div
-                  key={item.id}
-                  onClick={() => showMaterial(item.title)}
-                  className="about-swatch-item cursor-pointer group flex flex-col"
-                >
-                  <div className="aspect-square bg-[#0d0c0b] rounded-[2px] overflow-hidden relative shadow-2xl mb-3 border border-white/[0.06] group-hover:border-gold-400/40 transition-colors duration-300">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      onError={(e) => {
-                        if (item.fallback) {
-                          e.currentTarget.src = item.fallback;
-                        }
-                      }}
-                      className="w-full h-full object-cover object-center group-hover:scale-106 transition-transform duration-700 ease-out"
-                    />
-                    <div className="absolute inset-0 bg-black/15 group-hover:bg-transparent transition-colors duration-300" />
+              {materialSwatches.map((item) => {
+                const isHovered = hoveredId === item.id;
+                return (
+                  <div
+                    key={item.id}
+                    onClick={() => showMaterial(item.title)}
+                    onMouseEnter={() => handleMouseEnter(item.id)}
+                    onMouseLeave={() => handleMouseLeave(item.id)}
+                    className="about-swatch-item cursor-pointer group flex flex-col"
+                  >
+                    <div className="aspect-square bg-[#0d0c0b] rounded-[2px] overflow-hidden relative shadow-2xl mb-3 border border-white/[0.06] group-hover:border-gold-400/40 transition-colors duration-300">
+                      {/* Static Teak Image */}
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        onError={(e) => {
+                          if (item.fallback) {
+                            e.currentTarget.src = item.fallback;
+                          }
+                        }}
+                        className={`w-full h-full object-cover object-center transition-all duration-500 ease-out ${
+                          isHovered ? 'scale-105 opacity-0' : 'scale-100 opacity-100'
+                        }`}
+                      />
+
+                      {/* Hover-Only Video Layer */}
+                      <video
+                        ref={(el) => {
+                          if (el) videoRefs.current[item.id] = el;
+                        }}
+                        src={item.video}
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 pointer-events-none ${
+                          isHovered ? 'opacity-100' : 'opacity-0'
+                        }`}
+                      />
+
+                      <div className="absolute inset-0 bg-black/15 group-hover:bg-transparent transition-colors duration-300 pointer-events-none" />
+                    </div>
+
+                    <h3 className="font-serif text-base sm:text-lg text-white group-hover:text-gold-300 transition-colors font-normal leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-[11px] uppercase tracking-[0.16em] text-stone-400 font-light mt-0.5">
+                      {item.subtitle}
+                    </p>
                   </div>
-                  <h3 className="font-serif text-base sm:text-lg text-white group-hover:text-gold-300 transition-colors font-normal leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-stone-400 font-light mt-0.5">
-                    {item.subtitle}
-                  </p>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <p className="about-text-fade mt-5 pt-4 border-t border-white/10 text-xs text-stone-400 font-light leading-relaxed">
