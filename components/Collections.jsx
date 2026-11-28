@@ -206,7 +206,7 @@ export default function Collections() {
     <section
       id="collections"
       ref={sectionRef}
-      className="min-h-screen flex flex-col justify-center pt-24 pb-20 sm:py-24 bg-[#0a0a09]/55 relative overflow-hidden"
+      className="min-h-screen flex flex-col justify-center pt-24 pb-20 sm:py-24 bg-[#0a0a09] bg-fabric-texture relative overflow-hidden"
     >
       <div className="w-full max-w-[1536px] mx-auto px-6 sm:px-10 lg:px-14 xl:px-16 relative">
         {/* Section Header */}

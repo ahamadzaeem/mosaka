@@ -15,6 +15,17 @@
   }
 }
 
+/* Subtle dark woven fabric texture */
+.bg-fabric-texture {
+  background-color: #0a0a09;
+  background-image:
+    radial-gradient(ellipse at 18% 22%, rgba(197, 160, 89, 0.05) 0%, transparent 58%),
+    linear-gradient(180deg, rgba(10, 10, 9, 0.91) 0%, rgba(10, 10, 9, 0.88) 50%, rgba(10, 10, 9, 0.93) 100%),
+    url('/images/yellow-fabric.jpg');
+  background-size: auto, auto, 420px auto;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+
 /* Custom smooth luxury scrollbar */
 ::-webkit-scrollbar {
   width: 5px;

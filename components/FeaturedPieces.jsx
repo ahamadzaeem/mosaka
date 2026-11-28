@@ -92,7 +92,7 @@ export default function FeaturedPieces() {
     <section
       id="featured-pieces"
       ref={sectionRef}
-      className="py-14 sm:py-16 lg:py-20 bg-[#0a0a09]/60 relative"
+      className="py-14 sm:py-16 lg:py-20 bg-[#0a0a09] bg-fabric-texture relative"
     >
       <div className="w-full max-w-[1536px] mx-auto px-6 sm:px-10 lg:px-14 xl:px-16">
         {/* Section Header */}
