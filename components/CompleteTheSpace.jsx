@@ -59,7 +59,7 @@ export default function CompleteTheSpace() {
     <section
       id="complete-space"
       ref={sectionRef}
-      className="relative w-full bg-[#0a0a09] bg-fabric-texture overflow-hidden py-8 sm:py-12 border-t border-white/5"
+      className="relative w-full bg-[#0a0a09] bg-fabric-texture overflow-hidden py-8 sm:py-12"
     >
       {/* Cinematic Panoramic Banner Container matching Reference */}
       <div className="relative w-full min-h-[460px] sm:min-h-[500px] lg:min-h-[520px] flex items-center overflow-hidden bg-[#0a0a09]">
