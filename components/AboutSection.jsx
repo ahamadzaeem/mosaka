@@ -18,18 +18,18 @@ const materialSwatches = [
     fallback: '/images/mat_wood_exact_ref.jpg',
   },
   {
-    id: 'copper',
-    title: 'Hand-Hammered Copper',
-    subtitle: 'Pure Rose Copper',
+    id: 'walnut',
+    title: 'Sculpted Walnut Heartwood',
+    subtitle: 'Deep Rich Timber',
     image: '/images/mat_2_large.jpg',
-    fallback: '/images/mat_copper_exact_ref.jpg',
+    fallback: '/images/mat_2_large.jpg',
   },
   {
-    id: 'brass',
-    title: 'Circular Brushed Brass',
-    subtitle: 'Architectural Gold',
+    id: 'honey-teak',
+    title: 'Golden Honey Teak Grain',
+    subtitle: 'Hand-Burnished Wood',
     image: '/images/mat_3_large.jpg',
-    fallback: '/images/mat_brass_exact_ref.jpg',
+    fallback: '/images/mat_3_large.jpg',
   },
 ];
 
@@ -106,7 +106,7 @@ export default function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="py-14 sm:py-16 lg:py-20 bg-[#0a0a09]/60 relative"
+      className="py-14 sm:py-16 lg:py-20 bg-[#0a0a09] relative"
     >
       <div className="w-full max-w-[1536px] mx-auto px-6 sm:px-10 lg:px-14 xl:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
