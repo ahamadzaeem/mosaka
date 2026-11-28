@@ -18,8 +18,10 @@ import {
   Menu,
 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
+import Navbar from '../../components/Navbar';
 import CartDrawer from '../../components/CartDrawer';
 import EnquiryModal from '../../components/EnquiryModal';
+import SearchModal from '../../components/SearchModal';
 import CustomCursor from '../../components/CustomCursor';
 
 const categoryIcons = {
@@ -217,110 +219,12 @@ export default function ShopPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#110f0b] text-[#eee0c9] font-sans selection:bg-[#d5be9b] selection:text-[#110f0b]">
+    <main className="min-h-screen bg-[#110f0b] text-[#eee0c9] font-sans selection:bg-[#d5be9b] selection:text-[#110f0b] pt-14 sm:pt-16">
       <CustomCursor />
+      <Navbar />
       <CartDrawer />
       <EnquiryModal />
-
-      {/* ===================================================================== */}
-      {/* 1. TOP NAVIGATION HEADER                                              */}
-      {/* ===================================================================== */}
-      <header className="relative z-30 flex w-full items-center justify-between border-b border-white/10 px-6 py-5 md:px-12 bg-[#110f0b]/90 backdrop-blur-md">
-        <button
-          onClick={() => setMobileMenu(!mobileMenu)}
-          className="text-[#e9d8bd] md:hidden p-1"
-          aria-label="Toggle menu"
-        >
-          <Menu size={22} />
-        </button>
-
-        <nav className="hidden items-center gap-9 text-[12px] tracking-[0.14em] uppercase font-medium md:flex">
-          <Link href="/" className="transition hover:text-white">
-            Home
-          </Link>
-          <Link href="/#collections" className="transition hover:text-white">
-            Collections
-          </Link>
-          <Link href="/shop" className="border-b-2 border-[#d5be9b] pb-1 text-[#e8c99d] font-semibold">
-            Shop
-          </Link>
-          <Link href="/about" className="transition hover:text-white">
-            About
-          </Link>
-        </nav>
-
-        <Link
-          href="/"
-          className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center group cursor-pointer py-1"
-        >
-          <img
-            src="/images/mosaka_logo_white.png"
-            alt="MOSAKA BATHWARE"
-            className="h-8 sm:h-10 md:h-[42px] w-auto max-w-[240px] object-contain group-hover:opacity-80 transition-all drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]"
-          />
-        </Link>
-
-        <div className="flex items-center gap-5 sm:gap-6">
-          <button
-            aria-label="Search products"
-            onClick={() => setShowSearch(!showSearch)}
-            className="text-stone-300 hover:text-white transition-colors"
-          >
-            <Search size={19} strokeWidth={1.4} />
-          </button>
-
-          <button
-            aria-label="Wishlist"
-            onClick={() => {}}
-            className="relative text-stone-300 hover:text-white transition-colors"
-          >
-            <Heart size={19} strokeWidth={1.4} />
-            {wishlist.length > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-4 w-4 items-center justify-center rounded-full bg-[#d5be9b] text-[9px] font-bold text-[#110f0b]">
-                {wishlist.length}
-              </span>
-            )}
-          </button>
-
-          <button
-            aria-label="Shopping bag"
-            onClick={() => setIsCartOpen(true)}
-            className="relative text-stone-300 hover:text-white transition-colors"
-          >
-            <ShoppingBag size={19} strokeWidth={1.4} />
-            {cartCount > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-4 w-4 items-center justify-center rounded-full bg-[#d5be9b] text-[9px] font-bold text-[#110f0b]">
-                {cartCount}
-              </span>
-            )}
-          </button>
-        </div>
-      </header>
-
-      {/* Mobile Menu Drawer */}
-      {mobileMenu && (
-        <div className="fixed inset-0 z-50 flex flex-col gap-8 bg-[#110f0b] p-10 pt-24 text-2xl font-serif md:hidden border-b border-white/10 animate-fade-in">
-          <button
-            className="absolute right-6 top-6 text-stone-400 hover:text-white"
-            onClick={() => setMobileMenu(false)}
-            aria-label="Close menu"
-          >
-            <X size={24} />
-          </button>
-          <Link href="/" onClick={() => setMobileMenu(false)}>
-            Home
-          </Link>
-          <Link href="/#collections" onClick={() => setMobileMenu(false)}>
-            Collections
-          </Link>
-          <Link href="/shop" onClick={() => setMobileMenu(false)} className="text-[#e4c59d]">
-            Shop All Catalog
-          </Link>
-          <Link href="/about" onClick={() => setMobileMenu(false)}>
-            About Mosaka
-          </Link>
-        </div>
-      )}
+      <SearchModal />
 
       {/* Expandable Search Bar */}
       {showSearch && (
