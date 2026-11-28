@@ -132,18 +132,18 @@ export default function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="py-14 sm:py-16 lg:py-20 bg-[#0a0a09] relative"
+      className="py-20 sm:py-24 lg:py-32 bg-[#0a0a09] relative"
     >
-      <div className="w-full max-w-[1536px] mx-auto px-6 sm:px-10 lg:px-14 xl:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div className="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-14 xl:px-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left: Brand Statement (~42% width) */}
           <div className="lg:col-span-5">
-            <span className="about-text-fade text-xs uppercase tracking-[0.28em] text-white/90 font-medium block mb-4">
+            <span className="about-text-fade text-xs sm:text-sm uppercase tracking-[0.3em] text-white/90 font-medium block mb-5">
               ABOUT MOSAKA
             </span>
 
             {/* Editorial Masked Headline Lines */}
-            <h2 className="font-serif text-3xl sm:text-5xl lg:text-[52px] text-white font-normal leading-[1.12] mb-6">
+            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-[68px] text-white font-normal leading-[1.08] mb-7">
               <span className="block overflow-hidden">
                 <span className="about-headline-line block">Nature creates.</span>
               </span>
@@ -152,13 +152,13 @@ export default function AboutSection() {
               </span>
             </h2>
 
-            <p className="about-text-fade text-stone-300 text-xs sm:text-sm font-light leading-relaxed mb-7 max-w-md">
+            <p className="about-text-fade text-stone-300 text-sm sm:text-base lg:text-lg font-light leading-relaxed mb-9 max-w-lg">
               At Mosaka Bathware, we believe a basin can be more than a functional element. It can be the defining feature of a space.
             </p>
 
             <Link
               href="/about"
-              className="about-text-fade group inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-stone-200 hover:text-gold-300 transition-colors"
+              className="about-text-fade group inline-flex items-center gap-2.5 text-xs sm:text-sm uppercase tracking-[0.24em] text-stone-200 hover:text-gold-300 transition-colors"
             >
               <span>OUR STORY</span>
               <span className="text-stone-300 group-hover:text-gold-300 group-hover:translate-x-1.5 transition-transform duration-300">
@@ -169,7 +169,7 @@ export default function AboutSection() {
 
           {/* Right: 3 Large Teak Shade Swatches with Hover-Only Video */}
           <div className="lg:col-span-7 flex flex-col">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 lg:gap-7">
               {materialSwatches.map((item) => {
                 const isHovered = hoveredId === item.id;
                 return (
@@ -180,7 +180,7 @@ export default function AboutSection() {
                     onMouseLeave={() => handleMouseLeave(item.id)}
                     className="about-swatch-item cursor-pointer group flex flex-col"
                   >
-                    <div className="aspect-square bg-[#0d0c0b] rounded-[2px] overflow-hidden relative shadow-2xl mb-3 border border-white/[0.06] group-hover:border-gold-400/40 transition-colors duration-300">
+                    <div className="aspect-square bg-[#0d0c0b] rounded-[2px] overflow-hidden relative shadow-2xl mb-4 border border-white/[0.06] group-hover:border-gold-400/40 transition-colors duration-300">
                       {/* Static Teak Image */}
                       <img
                         src={item.image}
@@ -213,10 +213,10 @@ export default function AboutSection() {
                       <div className="absolute inset-0 bg-black/15 group-hover:bg-transparent transition-colors duration-300 pointer-events-none" />
                     </div>
 
-                    <h3 className="font-serif text-base sm:text-lg text-white group-hover:text-gold-300 transition-colors font-normal leading-snug">
+                    <h3 className="font-serif text-lg sm:text-xl lg:text-2xl text-white group-hover:text-gold-300 transition-colors font-normal leading-snug">
                       {item.title}
                     </h3>
-                    <p className="text-[11px] uppercase tracking-[0.16em] text-stone-400 font-light mt-0.5">
+                    <p className="text-xs uppercase tracking-[0.18em] text-stone-400 font-light mt-1">
                       {item.subtitle}
                     </p>
                   </div>
@@ -224,8 +224,8 @@ export default function AboutSection() {
               })}
             </div>
 
-            <p className="about-text-fade mt-5 pt-4 border-t border-white/10 text-xs text-stone-400 font-light leading-relaxed">
-              <span className="text-[#d5be9b] uppercase tracking-[0.2em] text-[10px] font-medium mr-2">
+            <p className="about-text-fade mt-7 pt-5 border-t border-white/10 text-sm sm:text-[15px] text-stone-400 font-light leading-relaxed">
+              <span className="text-[#d5be9b] uppercase tracking-[0.22em] text-xs font-medium mr-2">
                 100% Solid Teakwood •
               </span>
               Every shade is hand-carved from seasoned Grade-A teak and individually tinted, revealing the natural organic wood grain beneath a waterproof marine sealant.
