@@ -95,48 +95,6 @@ export default function Navbar() {
           >
             About
           </Link>
-
-          {/* Collections Dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => setCollectionsOpen(true)}
-            onMouseLeave={() => setCollectionsOpen(false)}
-          >
-            <button
-              onClick={() => handleNavClick('collections')}
-              className="flex items-center gap-1.5 text-stone-300 hover:text-white py-1 transition-colors drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] group"
-            >
-              <span>Collections</span>
-              <ChevronDown
-                className={`w-3 h-3 text-stone-300 transition-transform duration-200 ${
-                  collectionsOpen ? 'rotate-180 text-white' : ''
-                }`}
-              />
-            </button>
-
-            {collectionsOpen && (
-              <div className="absolute top-full left-0 pt-2 w-64 animate-fade-in">
-                <div className="bg-[#141312]/95 border border-white/10 rounded-md py-2 px-1 shadow-2xl backdrop-blur-md">
-                  {[
-                    { label: 'All Catalog Creations', href: '/shop', desc: 'Complete 25 piece architectural suite' },
-                    { label: 'Wooden Basins', href: '/shop?category=basins', desc: 'Reclaimed teak & live edge' },
-                    { label: 'Designer Taps', href: '/shop?category=tapware', desc: 'Sculpted swan & brass spouts' },
-                    { label: 'Accessories & Hardware', href: '/shop?category=accessories', desc: 'Antique brass suite & sprays' },
-                  ].map((item, idx) => (
-                    <Link
-                      key={idx}
-                      href={item.href}
-                      onClick={() => setCollectionsOpen(false)}
-                      className="w-full text-left px-3 py-2 text-stone-300 hover:text-gold-300 hover:bg-white/5 rounded transition-all text-xs flex flex-col"
-                    >
-                      <span className="font-medium">{item.label}</span>
-                      <span className="text-[10px] text-stone-500">{item.desc}</span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
         </nav>
 
         {/* Mobile menu toggle (Left on mobile) */}
