@@ -7,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CartProvider, useCart } from '../context/CartContext';
 import LoadingScreen from '../components/LoadingScreen';
 import CustomCursor from '../components/CustomCursor';
+import GradientBlinds from '../components/GradientBlinds';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import Collections from '../components/Collections';
@@ -70,11 +71,37 @@ function PageContent() {
       <Navbar />
       <main>
         <Hero />
-        <Collections />
-        <AboutSection />
-        <FeaturedPieces />
-        <CompleteTheSpace />
-        <EnquiryBanner />
+        <div className="relative bg-[#0a0a09]">
+          {/* Very Back Ambient WebGL Background from Section 2 Onwards */}
+          <div className="absolute inset-0 z-0 pointer-events-none">
+            <div className="sticky top-0 h-screen w-full overflow-hidden opacity-45">
+              <GradientBlinds
+                gradientColors={['#d4bb06', '#efbe52']}
+                angle={42}
+                blindCount={16}
+                blindMinWidth={10}
+                spotlightRadius={0.5}
+                shine={1}
+                relief={0}
+                glow={0}
+                sway={1}
+                hoverTilt={0.6}
+                clickEffect="ripple"
+                noise={0.3}
+                spotlightSoftness={0.3}
+                spotlightOpacity={0.6}
+              />
+            </div>
+          </div>
+
+          <div className="relative z-10">
+            <Collections />
+            <AboutSection />
+            <FeaturedPieces />
+            <CompleteTheSpace />
+            <EnquiryBanner />
+          </div>
+        </div>
       </main>
       <Footer />
 

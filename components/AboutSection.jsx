@@ -106,7 +106,7 @@ export default function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="py-14 sm:py-16 lg:py-20 bg-[#0a0a09] relative"
+      className="py-14 sm:py-16 lg:py-20 bg-[#0a0a09]/60 relative"
     >
       <div className="w-full max-w-[1536px] mx-auto px-6 sm:px-10 lg:px-14 xl:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
