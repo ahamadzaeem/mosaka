@@ -54,6 +54,12 @@ export default function Collections() {
     if (typeof window === 'undefined' || !sectionRef.current || !gridRef.current) return;
 
     const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray('.collection-col-item');
+      const stackRotations = [0, 3.5, -3.5, 5];
+      const stackScales = [1.38, 1.31, 1.24, 1.17];
+      const stackYs = [-10, 14, 38, 62];
+      const mm = gsap.matchMedia();
+
       // 1. Header Reveal
       gsap.fromTo(
         '.col-header-anim',
@@ -61,36 +67,43 @@ export default function Collections() {
         {
           opacity: 1,
           y: 0,
-          duration: 0.9,
+          duration: 0.8,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 85%',
+            start: 'top 80%',
           },
         }
       );
 
-      // 2. Stacked Deck -> Unstack into 4-Column Places on Scroll
-      const cards = gsap.utils.toArray('.collection-col-item');
-      const stackRotations = [0, 3, -3.5, 5];
-      const mm = gsap.matchMedia();
-
-      // Desktop (4-column horizontal fan-out from centered stacked deck)
+      // 2. Desktop: Pin full section -> Bigger Stacked Deck -> Shrink & Deal to 4-Column Spots
       mm.add('(min-width: 1024px)', () => {
         const gridRect = gridRef.current.getBoundingClientRect();
         const gridCenterX = gridRect.left + gridRect.width / 2;
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: '+=1100',
+            pin: true,
+            scrub: 1.1,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+        });
 
         cards.forEach((card, index) => {
           const cardRect = card.getBoundingClientRect();
           const cardCenterX = cardRect.left + cardRect.width / 2;
           const deltaX = gridCenterX - cardCenterX;
 
-          gsap.fromTo(
+          tl.fromTo(
             card,
             {
               x: deltaX,
-              y: index * 14,
-              scale: 1 - index * 0.045,
+              y: stackYs[index],
+              scale: stackScales[index],
               rotation: stackRotations[index],
               zIndex: 40 - index * 10,
             },
@@ -100,36 +113,61 @@ export default function Collections() {
               scale: 1,
               rotation: 0,
               zIndex: 40 - index * 10,
-              ease: 'power2.out',
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: 'top 82%',
-                end: 'top 20%',
-                scrub: 1.15,
-                invalidateOnRefresh: true,
-              },
-            }
+              duration: 0.85,
+              ease: 'power2.inOut',
+            },
+            0
           );
         });
+
+        tl.fromTo(
+          '.col-img-inner',
+          { scale: 1.08 },
+          { scale: 1, duration: 0.85, ease: 'none' },
+          0
+        );
+
+        tl.fromTo(
+          '.root-line-glow-track',
+          { opacity: 0, scaleX: 0.15 },
+          { opacity: 1, scaleX: 1, duration: 0.5, ease: 'power2.out' },
+          0.4
+        );
+
+        // Brief hold at final 4-column state before unpinning
+        tl.to({}, { duration: 0.15 });
       });
 
-      // Tablet (2x2 grid unstack) & Mobile (vertical stack deal-out)
+      // 3. Tablet / Mobile: Stacked -> Unstack into places on scroll
       mm.add('(max-width: 1023px)', () => {
         const firstCard = cards[0];
         if (!firstCard) return;
         const firstRect = firstCard.getBoundingClientRect();
 
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 10%',
+            end: '+=650',
+            pin: true,
+            scrub: 1,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+        });
+
         cards.forEach((card, index) => {
           const cardRect = card.getBoundingClientRect();
-          const deltaX = firstRect.left + firstRect.width / 2 - (cardRect.left + cardRect.width / 2);
+          const deltaX =
+            firstRect.left + firstRect.width / 2 - (cardRect.left + cardRect.width / 2);
           const deltaY = firstRect.top - cardRect.top;
 
-          gsap.fromTo(
+          tl.fromTo(
             card,
             {
               x: deltaX,
               y: deltaY + index * 12,
-              scale: 1 - index * 0.04,
+              scale: 1.12 - index * 0.04,
               rotation: stackRotations[index] * 0.7,
               zIndex: 40 - index * 10,
             },
@@ -139,51 +177,15 @@ export default function Collections() {
               scale: 1,
               rotation: 0,
               zIndex: 40 - index * 10,
-              ease: 'power2.out',
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: 'top 80%',
-                end: 'center 45%',
-                scrub: 1,
-                invalidateOnRefresh: true,
-              },
-            }
+              duration: 0.85,
+              ease: 'power2.inOut',
+            },
+            0
           );
         });
+
+        tl.to({}, { duration: 0.15 });
       });
-
-      // 3. Image Scale Settle Inside Each Column synced with Unstack
-      gsap.fromTo(
-        '.col-img-inner',
-        { scale: 1.08 },
-        {
-          scale: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 82%',
-            end: 'top 20%',
-            scrub: 1.15,
-          },
-        }
-      );
-
-      // 4. Continuous Luminous Root Line expands in sync as cards reach their places
-      gsap.fromTo(
-        '.root-line-glow-track',
-        { opacity: 0, scaleX: 0.15 },
-        {
-          opacity: 1,
-          scaleX: 1,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 65%',
-            end: 'top 20%',
-            scrub: 1.1,
-          },
-        }
-      );
 
       // Subtle pulse along the root nodes
       gsap.to('.root-line-node', {
@@ -204,11 +206,11 @@ export default function Collections() {
     <section
       id="collections"
       ref={sectionRef}
-      className="py-16 sm:py-20 lg:py-28 bg-[#0a0a09] relative overflow-hidden"
+      className="min-h-screen flex flex-col justify-center pt-24 pb-20 sm:py-24 bg-[#0a0a09] relative overflow-hidden"
     >
       <div className="w-full max-w-[1536px] mx-auto px-6 sm:px-10 lg:px-14 xl:px-16 relative">
         {/* Section Header */}
-        <div className="col-header-anim flex items-center justify-between pb-6 mb-10 sm:mb-12">
+        <div className="col-header-anim flex items-center justify-between pb-6 mb-12 sm:mb-16">
           <h2 className="text-xs sm:text-[13px] font-medium uppercase tracking-[0.28em] text-white/90">
             THE COLLECTIONS
           </h2>
@@ -321,7 +323,7 @@ export default function Collections() {
                 key={item.id}
                 onClick={() => router.push(`/shop`)}
                 style={{ zIndex: 40 - index * 10 }}
-                className="collection-col-item group cursor-pointer flex flex-col p-4 rounded-xl bg-[#0e0d0b] border border-white/[0.08] hover:border-gold-400/35 hover:bg-[#141210] transition-colors duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.85)] hover:shadow-[0_0_35px_rgba(200,169,110,0.16)] will-change-transform"
+                className="collection-col-item group cursor-pointer flex flex-col p-4 rounded-xl bg-[#0e0d0b] border border-white/[0.08] hover:border-gold-400/35 hover:bg-[#141210] transition-colors duration-500 shadow-[0_24px_60px_rgba(0,0,0,0.9)] hover:shadow-[0_0_35px_rgba(200,169,110,0.16)] will-change-transform"
               >
                 {/* Full-width Image Container */}
                 <div className="relative w-full aspect-[1.51/1] overflow-hidden bg-[#0d0c0b] rounded-[4px] mb-5 sm:mb-6 shadow-md">
