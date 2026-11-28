@@ -84,11 +84,9 @@ export default function Collections() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top top',
-            end: '+=1100',
-            pin: true,
-            scrub: 1.1,
-            anticipatePin: 1,
+            start: 'top 75%',
+            end: 'center 45%',
+            scrub: 1,
             invalidateOnRefresh: true,
           },
         });
@@ -147,11 +145,9 @@ export default function Collections() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 10%',
-            end: '+=650',
-            pin: true,
+            start: 'top 80%',
+            end: 'center 45%',
             scrub: 1,
-            anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });
