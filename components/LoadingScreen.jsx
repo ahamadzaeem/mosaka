@@ -91,13 +91,8 @@ export default function LoadingScreen({ onComplete }) {
       {/* Background Architectural Curtain */}
       <div
         ref={curtainRef}
-        className="absolute inset-0 bg-[#0a0a09] flex items-center justify-center"
+        className="absolute inset-0 bg-black flex items-center justify-center"
       >
-        {/* Soft Ambient Radial Gold Atmosphere */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_48%,rgba(200,169,110,0.12),transparent_75%)] pointer-events-none" />
-
-        {/* Subtle Luxury Dot Grid */}
-        <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
         {/* Center Content Box */}
         <div
@@ -112,14 +107,14 @@ export default function LoadingScreen({ onComplete }) {
             <img
               src="/images/mosaka_logo_white.png"
               alt="MOSAKA BATHWARE"
-              className="h-10 sm:h-12 w-auto object-contain opacity-25 grayscale"
+              className="h-16 sm:h-24 md:h-28 w-auto object-contain opacity-25 grayscale"
             />
             {/* White fill-up logo from left to right */}
             <img
               src="/images/mosaka_logo_white.png"
               alt=""
               aria-hidden="true"
-              className="h-10 sm:h-12 w-auto object-contain absolute inset-0 transition-all duration-75 ease-out drop-shadow-[0_0_20px_rgba(255,255,255,0.25)]"
+              className="h-16 sm:h-24 md:h-28 w-auto object-contain absolute inset-0 transition-all duration-75 ease-out drop-shadow-[0_0_20px_rgba(255,255,255,0.25)]"
               style={{ clipPath: `inset(0 ${100 - progress}% 0 0)` }}
             />
           </div>
