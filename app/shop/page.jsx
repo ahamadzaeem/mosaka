@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Search,
   Heart,
@@ -80,8 +80,9 @@ function getFinishColor(name = '') {
   return '#c69b42';
 }
 
-export default function ShopPage() {
+function ShopPageContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const {
     cartCount,
     setIsCartOpen,
@@ -119,6 +120,19 @@ export default function ShopPage() {
     });
     return list;
   }, [allProducts]);
+
+  useEffect(() => {
+    const catParam = searchParams.get('category');
+    if (!catParam) return;
+    const normalized = catParam.trim().toLowerCase();
+    const match = categories.find((c) => c.label.toLowerCase() === normalized);
+    if (match) {
+      setCategory(match.label);
+    } else {
+      setCategory(catParam.charAt(0).toUpperCase() + catParam.slice(1));
+    }
+    setCurrentPage(1);
+  }, [searchParams, categories]);
 
   const materialsList = useMemo(() => {
     const counts = new Map();
@@ -809,5 +823,13 @@ function FilterGroup({ title, defaultOpen = true, children }) {
       </button>
       {open && <div className="space-y-1">{children}</div>}
     </div>
+  );
+}
+
+export default function ShopPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#0a0a09]" />}>
+      <ShopPageContent />
+    </Suspense>
   );
 }
