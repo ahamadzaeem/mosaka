@@ -139,21 +139,21 @@ export default function AboutSection() {
           {/* Left: Brand Statement (~42% width) */}
           <div className="lg:col-span-5">
             <span className="about-text-fade text-xs sm:text-sm uppercase tracking-[0.3em] text-white/90 font-medium block mb-5">
-              THE MOSAKA STORY
+              FOR THE SPACES YOU ENVISION
             </span>
 
             {/* Editorial Masked Headline Lines */}
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] text-white font-normal leading-[1.08] mb-7">
+            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-[62px] text-white font-normal leading-[1.08] mb-7">
               <span className="block overflow-hidden">
-                <span className="about-headline-line block">Exceptional spaces</span>
+                <span className="about-headline-line block">Spaces That Deserve</span>
               </span>
               <span className="block overflow-hidden">
-                <span className="about-headline-line block">deserve extraordinary pieces.</span>
+                <span className="about-headline-line block">Something Exceptional.</span>
               </span>
             </h2>
 
             <p className="about-text-fade text-stone-300 text-sm sm:text-base lg:text-lg font-light leading-relaxed mb-9 max-w-lg">
-              At MOSAKA Bathware, we bring together a curated collection of sculptural basins, distinctive designer taps and refined accessories, selected for their individuality, craftsmanship and design appeal.
+              From private residences and luxury villas to boutique hotels and design-led interiors, MOSAKA offers distinctive bathroom pieces for spaces that deserve something exceptional. We welcome collaborations with architects, interior designers, developers and homeowners.
             </p>
 
             <Link
