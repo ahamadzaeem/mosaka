@@ -227,13 +227,6 @@ export default function AboutPage() {
                 The bathroom is no longer simply a functional space. It has become a personal sanctuary — a place where mornings begin, evenings slow down and we find a few quiet moments for ourselves. At MOSAKA Bathware, we bring together a curated collection of sculptural basins, distinctive designer taps and refined accessories, selected for their individuality, craftsmanship and design appeal.
               </p>
 
-              <a
-                href="#craftsmanship"
-                className="inline-flex items-center gap-3 px-6 py-3 border border-[#d5be9b]/40 hover:border-[#d5be9b] hover:bg-[#d5be9b]/10 text-[11px] uppercase tracking-[0.22em] text-[#f0e2ce] transition-all duration-300 group"
-              >
-                <span>DISCOVER OUR JOURNEY</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#d5be9b] group-hover:translate-x-1 transition-transform" />
-              </a>
             </div>
           </div>
         </section>
