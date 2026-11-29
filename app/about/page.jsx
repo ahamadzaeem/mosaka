@@ -349,65 +349,6 @@ export default function AboutPage() {
         </section>
 
         {/* ================================================================= */}
-        {/* 5. OUR SIGNATURE FINISHES (3-Card Row)                            */}
-        {/* ================================================================= */}
-        <section className="about-reveal-section py-14 sm:py-20 bg-[#0c0a08] border-b border-white/10">
-          <div className="w-full max-w-[1536px] mx-auto px-6 sm:px-10 lg:px-16">
-            {/* Centered Divider Header */}
-            <div className="flex items-center justify-center gap-4 sm:gap-6 mb-10 sm:mb-12">
-              <span className="h-px flex-1 max-w-[180px] bg-white/15" />
-              <h2 className="text-[11px] sm:text-xs uppercase tracking-[0.3em] text-[#f0e2ce] font-medium whitespace-nowrap">
-                OUR SIGNATURE FINISHES
-              </h2>
-              <span className="h-px flex-1 max-w-[180px] bg-white/15" />
-            </div>
-
-            {/* 3 Finishes Cards + Circular Arrow */}
-            <div className="flex items-center gap-4 lg:gap-6">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 flex-1">
-                {signatureFinishes.map((finish) => (
-                  <Link
-                    key={finish.id}
-                    href={finish.href}
-                    className="group relative aspect-[1.55/1] rounded-[4px] overflow-hidden border border-white/10 hover:border-[#d5be9b]/40 transition-all duration-500 shadow-xl"
-                  >
-                    <img
-                      src={finish.image}
-                      alt={finish.title}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                    />
-                    <div
-                      className="absolute inset-0 pointer-events-none"
-                      style={{
-                        background:
-                          'linear-gradient(180deg, rgba(12,10,8,0.05) 35%, rgba(12,10,8,0.88) 100%)',
-                      }}
-                    />
-                    <div className="absolute bottom-4 left-5 right-5 z-10">
-                      <h3 className="font-serif text-xl sm:text-2xl text-[#f4ead9] group-hover:text-[#d5be9b] transition-colors font-normal leading-snug">
-                        {finish.title}
-                      </h3>
-                      <p className="text-[11px] text-[#c7b8a1] font-light mt-0.5">
-                        {finish.subtitle}
-                      </p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-
-              {/* Circular Explore Arrow */}
-              <Link
-                href="/shop"
-                aria-label="Explore all signature finishes in shop"
-                className="hidden lg:flex w-10 h-10 flex-shrink-0 rounded-full border border-white/20 hover:border-[#d5be9b] items-center justify-center text-stone-300 hover:text-[#d5be9b] transition-all hover:scale-105"
-              >
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ================================================================= */}
         {/* 6. THE MOSAKA EXPERIENCE: "More Than a Basin."                    */}
         {/* ================================================================= */}
         <section className="about-reveal-section relative min-h-[420px] sm:min-h-[470px] flex items-center overflow-hidden">
