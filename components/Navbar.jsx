@@ -179,35 +179,20 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className="text-left text-gold-300 hover:text-gold-200 py-1 font-semibold"
             >
-              Shop All Catalog
+              Shop
             </Link>
-            <button
-              onClick={() => handleNavClick('about')}
+            <Link
+              href="/about"
+              onClick={() => setMobileMenuOpen(false)}
               className="text-left text-stone-300 hover:text-gold-300 py-1"
             >
               About
-            </button>
-            <button
-              onClick={() => handleNavClick('collections')}
-              className="text-left text-stone-300 hover:text-gold-300 py-1"
-            >
-              Collections
-            </button>
+            </Link>
             <button
               onClick={() => handleNavClick('footer')}
               className="text-left text-stone-300 hover:text-gold-300 py-1"
             >
               Contact
-            </button>
-            <button
-              onClick={() => {
-                openEnquiry('Mobile Menu Inquiry');
-                setMobileMenuOpen(false);
-              }}
-              className="flex items-center gap-2 text-gold-300 font-semibold py-1"
-            >
-              <span>Book Now</span>
-              <span>↗</span>
             </button>
           </nav>
         </div>
