@@ -12,36 +12,34 @@ if (typeof window !== 'undefined') {
 
 const collectionsData = [
   {
-    id: 'wooden',
+    id: 'basins',
     categoryParam: 'Basins',
-    title: 'Wooden Basins',
-    tagline: 'Our signature wooden basins celebrate the beauty of natural grain and organic forms.',
+    title: 'Basins',
+    subtitle: 'Sculptural by Nature.',
+    tagline:
+      'Our signature wooden basins celebrate the beauty of natural grain and organic forms, bringing warmth and individuality to every space.',
     image: '/images/col_wood_exact_match.jpg',
     fallback: '/images/col_wood_hires.jpg',
   },
   {
-    id: 'copper',
-    categoryParam: 'Basins',
-    title: 'Designer Basins',
-    tagline: 'Chosen for their striking silhouettes and contemporary elegance.',
-    image: '/images/col_copper_exact_match.jpg',
-    fallback: '/images/col_copper_box.jpg',
-  },
-  {
-    id: 'statement',
-    categoryParam: 'Basins',
-    title: 'Sculptural Basins',
-    tagline: 'Sculptural by Nature. Bringing warmth and individuality to every space.',
-    image: '/images/col_statement_exact_match.jpg',
-    fallback: '/images/col_statement_box.jpg',
-  },
-  {
-    id: 'tapware',
+    id: 'taps',
     categoryParam: 'Taps',
     title: 'Taps',
-    tagline: 'Distinctive in Every Detail. Elegant proportions, expressive forms and refined finishes.',
+    subtitle: 'Distinctive in Every Detail.',
+    tagline:
+      'Elegant proportions, expressive forms and refined finishes. Our designer taps are selected to complement beautiful basins and bring a unique character to the bathroom.',
     image: '/images/col_tapware_exact_match.jpg',
     fallback: '/images/col_tapware_exact.jpg',
+  },
+  {
+    id: 'accessories',
+    categoryParam: 'Accessories',
+    title: 'Accessories',
+    subtitle: 'The Finishing Touch.',
+    tagline:
+      'A curated selection of refined bathroom accessories, coordinated basin wastes and complementary fittings that bring harmony to every detail.',
+    image: '/images/products/acc_classical_towel_rail.jpg',
+    fallback: '/images/products/acc_classical_oval_towel_ring.jpg',
   },
 ];
 
@@ -55,9 +53,9 @@ export default function Collections() {
 
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray('.collection-col-item');
-      const stackRotations = [0, 3.5, -3.5, 5];
-      const stackScales = [1.38, 1.31, 1.24, 1.17];
-      const stackYs = [-10, 14, 38, 62];
+      const stackRotations = [0, 3.5, -3.5];
+      const stackScales = [1.28, 1.21, 1.14];
+      const stackYs = [-10, 14, 38];
       const mm = gsap.matchMedia();
 
       // 1. Header Reveal
@@ -309,20 +307,20 @@ export default function Collections() {
             </svg>
           </div>
 
-          {/* 4 Columns Grid — Opaque Dark Card Surface so Stacked Deck looks Crisp */}
+          {/* 3 Columns Grid — Bigger Cards */}
           <div
             ref={gridRef}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 lg:gap-8 relative z-10"
+            className="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8 lg:gap-10 relative z-10"
           >
             {collectionsData.map((item, index) => (
               <div
                 key={item.id}
                 onClick={() => router.push(`/shop`)}
-                style={{ zIndex: 40 - index * 10 }}
-                className="collection-col-item group cursor-pointer flex flex-col p-4 rounded-xl bg-[#0e0d0b] border border-white/[0.08] hover:border-gold-400/35 hover:bg-[#141210] transition-colors duration-500 shadow-[0_24px_60px_rgba(0,0,0,0.9)] hover:shadow-[0_0_35px_rgba(200,169,110,0.16)] will-change-transform"
+                style={{ zIndex: 30 - index * 10 }}
+                className="collection-col-item group cursor-pointer flex flex-col p-5 sm:p-6 rounded-xl bg-[#0e0d0b] border border-white/[0.08] hover:border-gold-400/35 hover:bg-[#141210] transition-colors duration-500 shadow-[0_24px_60px_rgba(0,0,0,0.9)] hover:shadow-[0_0_35px_rgba(200,169,110,0.16)] will-change-transform"
               >
                 {/* Full-width Image Container */}
-                <div className="relative w-full aspect-[1.51/1] overflow-hidden bg-[#0d0c0b] rounded-[4px] mb-5 sm:mb-6 shadow-md">
+                <div className="relative w-full aspect-[1.45/1] overflow-hidden bg-[#0d0c0b] rounded-[4px] mb-6 shadow-md">
                   <img
                     src={item.image}
                     alt={item.title}
@@ -336,15 +334,20 @@ export default function Collections() {
                 </div>
 
                 {/* Clean Editorial Typography */}
-                <div className="flex flex-col">
-                  <h3 className="font-serif text-2xl lg:text-[26px] text-white group-hover:text-gold-300 transition-colors font-normal tracking-wide leading-tight mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs sm:text-[13px] text-stone-400 font-light leading-relaxed mb-3.5">
-                    {item.tagline}
-                  </p>
+                <div className="flex flex-col flex-grow justify-between">
                   <div>
-                    <span className="inline-block text-stone-400 group-hover:text-gold-400 group-hover:translate-x-1.5 transition-all duration-300 text-sm">
+                    <h3 className="font-serif text-2xl sm:text-3xl lg:text-[32px] text-white group-hover:text-gold-300 transition-colors font-normal tracking-wide leading-tight mb-1.5">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs uppercase tracking-[0.2em] text-[#d5be9b] font-medium mb-3">
+                      {item.subtitle}
+                    </p>
+                    <p className="text-xs sm:text-sm text-stone-400 font-light leading-relaxed mb-5">
+                      {item.tagline}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="inline-block text-stone-400 group-hover:text-gold-400 group-hover:translate-x-1.5 transition-all duration-300 text-base">
                       →
                     </span>
                   </div>
