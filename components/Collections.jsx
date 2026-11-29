@@ -28,8 +28,8 @@ const collectionsData = [
     subtitle: 'Distinctive in Every Detail.',
     tagline:
       'Elegant proportions, expressive forms and refined finishes. Our designer taps are selected to complement beautiful basins and bring a unique character to the bathroom.',
-    image: '/images/col_tapware_exact_match.jpg',
-    fallback: '/images/col_tapware_exact.jpg',
+    image: '/images/col_taps_category.jpg',
+    fallback: '/images/col_tapware_exact_match.jpg',
   },
   {
     id: 'accessories',
@@ -38,8 +38,8 @@ const collectionsData = [
     subtitle: 'The Finishing Touch.',
     tagline:
       'A curated selection of refined bathroom accessories, coordinated basin wastes and complementary fittings that bring harmony to every detail.',
-    image: '/images/products/acc_classical_towel_rail.jpg',
-    fallback: '/images/products/acc_classical_oval_towel_ring.jpg',
+    image: '/images/col_accessories_category.jpg',
+    fallback: '/images/products/acc_classical_towel_rail.jpg',
   },
 ];
 
