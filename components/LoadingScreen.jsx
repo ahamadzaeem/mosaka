@@ -105,42 +105,23 @@ export default function LoadingScreen({ onComplete }) {
           className="relative z-10 flex flex-col items-center px-6 text-center max-w-lg mx-auto"
         >
           {/* ============================================================== */}
-          {/* OFFICIAL MOSAKA LOGO                                           */}
+          {/* OFFICIAL MOSAKA LOGO AS LEFT-TO-RIGHT LOAD BAR                 */}
           {/* ============================================================== */}
-          <div className="mb-4 relative">
+          <div className="relative inline-block select-none">
+            {/* Grey base logo */}
             <img
               src="/images/mosaka_logo_white.png"
               alt="MOSAKA BATHWARE"
-              className="h-9 sm:h-11 w-auto object-contain mx-auto drop-shadow-[0_0_20px_rgba(200,169,110,0.35)]"
+              className="h-10 sm:h-12 w-auto object-contain opacity-25 grayscale"
             />
-          </div>
-
-          {/* Atelier Tagline */}
-          <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.42em] text-stone-400 font-light mb-8">
-            Where Elements Become Art
-          </p>
-
-          {/* ============================================================== */}
-          {/* 5-SECOND PROGRESS BAR & COUNTER                               */}
-          {/* ============================================================== */}
-          <div className="w-56 sm:w-64 max-w-full flex flex-col items-center">
-            {/* Progress Track */}
-            <div className="w-full h-[2px] bg-white/10 rounded-full overflow-hidden relative mb-3">
-              <div
-                className="h-full bg-gradient-to-r from-gold-500 via-[#FFF5DC] to-gold-400 transition-all duration-75 ease-out shadow-[0_0_12px_rgba(200,169,110,0.8)]"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
-
-            {/* Status & Percentage Counter */}
-            <div className="flex justify-between items-center w-full text-[10px] tracking-[0.2em] text-stone-400 font-mono">
-              <span className="uppercase text-[9px] text-stone-400 truncate max-w-[180px]">
-                {getStatusText()}
-              </span>
-              <span className="text-gold-300 font-medium ml-2">
-                {String(progress).padStart(2, '0')}%
-              </span>
-            </div>
+            {/* White fill-up logo from left to right */}
+            <img
+              src="/images/mosaka_logo_white.png"
+              alt=""
+              aria-hidden="true"
+              className="h-10 sm:h-12 w-auto object-contain absolute inset-0 transition-all duration-75 ease-out drop-shadow-[0_0_20px_rgba(255,255,255,0.25)]"
+              style={{ clipPath: `inset(0 ${100 - progress}% 0 0)` }}
+            />
           </div>
         </div>
       </div>
