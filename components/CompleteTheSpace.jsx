@@ -86,7 +86,7 @@ export default function CompleteTheSpace() {
         <div className="relative z-10 w-full max-w-[1600px] mx-auto px-6 sm:px-12 lg:px-16 xl:px-24 flex justify-end">
           <div className="w-full lg:w-[38%] xl:w-[35%] flex flex-col justify-center py-10 lg:py-16">
             <span className="space-text-anim text-[10.5px] sm:text-xs uppercase tracking-[0.28em] text-white/90 font-medium block mb-3 sm:mb-4">
-              COMPLETE THE SPACE
+              THE FINISHING TOUCH
             </span>
 
             <h2 className="space-text-anim font-serif text-3xl sm:text-4xl lg:text-[46px] text-white font-normal leading-[1.12] mb-4 sm:mb-5">
@@ -95,7 +95,7 @@ export default function CompleteTheSpace() {
             </h2>
 
             <p className="space-text-anim text-stone-300 text-xs sm:text-[13px] font-light leading-relaxed mb-7 sm:mb-8 max-w-sm">
-              A cohesive collection for thoughtfully designed bathrooms.
+              A curated selection of refined bathroom accessories, coordinated basin wastes and complementary fittings that bring harmony to every detail.
             </p>
 
             <div className="space-text-anim">

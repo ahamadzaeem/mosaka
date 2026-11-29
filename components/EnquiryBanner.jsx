@@ -86,8 +86,8 @@ export default function EnquiryBanner() {
           {/* Left Title */}
           <div className="lg:col-span-5 enquiry-title-anim">
             <h2 className="font-serif text-3xl sm:text-5xl text-[#1a1918] font-normal leading-[1.15]">
-              Find the Right Piece <br />
-              for Your Project.
+              For The Spaces <br />
+              You Envision.
             </h2>
           </div>
 
@@ -97,7 +97,7 @@ export default function EnquiryBanner() {
           {/* Right Description & Button */}
           <div className="lg:col-span-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <p className="enquiry-right-anim text-xs sm:text-sm text-[#2c2a27] font-light leading-relaxed max-w-md">
-              Whether you are designing your own bathroom or sourcing for a client, we would love to help you find the right piece.
+              From private residences and luxury villas to boutique hotels and design-led interiors, MOSAKA offers distinctive bathroom pieces for spaces that deserve something exceptional. We welcome collaborations with architects, interior designers, developers and homeowners.
             </p>
 
             <button

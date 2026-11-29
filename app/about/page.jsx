@@ -142,17 +142,17 @@ export default function AboutPage() {
           <div className="relative z-10 w-full max-w-[1536px] mx-auto px-6 sm:px-10 lg:px-16 py-20 sm:py-24">
             <div className="max-w-xl">
               <div className="about-hero-anim mb-5 flex items-center gap-3.5 text-[11px] uppercase tracking-[0.28em] text-[#d5be9b]">
-                <span>ABOUT MOSAKA</span>
+                <span>MOSAKA BATHWARE • DISTINCTIVE BY DESIGN</span>
                 <span className="h-px w-14 bg-[#8c7657]/70" />
               </div>
 
               <h1 className="about-hero-anim font-serif text-4xl sm:text-5xl lg:text-[62px] text-[#f4ead9] font-normal leading-[1.06] tracking-tight mb-5">
-                The Art of <br />
-                Wooden Bathware.
+                For Spaces That <br />
+                Deserve More.
               </h1>
 
               <p className="about-hero-anim text-xs sm:text-sm text-[#c7b8a1] font-light leading-relaxed max-w-md mb-8">
-                Sculptural basins and refined tapware crafted from wood, where natural form meets contemporary luxury.
+                BASINS | TAPS | ACCESSORIES — Beautifully considered pieces that transform everyday rituals into moments of wellbeing.
               </p>
 
               <div className="about-hero-anim mb-12">
@@ -214,17 +214,17 @@ export default function AboutPage() {
           <div className="relative z-10 w-full max-w-[1536px] mx-auto px-6 sm:px-10 lg:px-16 py-16 sm:py-20 flex justify-end">
             <div className="w-full lg:w-[44%] xl:w-[42%] bg-[#0c0a08]/75 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none p-6 sm:p-8 lg:p-0 rounded">
               <div className="mb-4 flex items-center gap-3.5 text-[11px] uppercase tracking-[0.28em] text-[#d5be9b]">
-                <span>OUR STORY</span>
+                <span>THE MOSAKA STORY</span>
                 <span className="h-px w-14 bg-[#8c7657]/70" />
               </div>
 
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-[46px] text-[#f4ead9] font-normal leading-[1.1] mb-5">
-                From Wood <br />
-                to Masterpiece.
+                Exceptional spaces <br />
+                deserve extraordinary pieces.
               </h2>
 
               <p className="text-xs sm:text-sm text-[#c7b8a1] font-light leading-relaxed mb-7 max-w-md">
-                MOSAKA was born from a simple belief — that wood can elevate everyday spaces into extraordinary experiences. We craft premium wooden basins and tapware that blend the warmth of nature with modern design.
+                The bathroom is no longer simply a functional space. It has become a personal sanctuary — a place where mornings begin, evenings slow down and we find a few quiet moments for ourselves. At MOSAKA Bathware, we bring together a curated collection of sculptural basins, distinctive designer taps and refined accessories, selected for their individuality, craftsmanship and design appeal.
               </p>
 
               <a
@@ -247,16 +247,16 @@ export default function AboutPage() {
               {/* Pillar Heading */}
               <div className="pb-6 md:pb-0 md:pr-8 flex flex-col justify-center">
                 <div className="mb-3 flex items-center gap-3 text-[10.5px] uppercase tracking-[0.26em] text-[#d5be9b]">
-                  <span>OUR PHILOSOPHY</span>
+                  <span>THE COLLECTIONS</span>
                   <span className="h-px w-10 bg-[#8c7657]/70" />
                 </div>
                 <h2 className="font-serif text-3xl sm:text-4xl text-[#f4ead9] font-normal leading-[1.1]">
-                  Naturally <br />
-                  Refined.
+                  Distinctive <br />
+                  by Design.
                 </h2>
               </div>
 
-              {/* Pillar 1: Premium Wood */}
+              {/* Pillar 1: Basins */}
               <div className="pt-6 md:pt-0 md:px-8 flex flex-col items-center text-center justify-center">
                 <div className="w-10 h-10 mb-4 flex items-center justify-center text-[#d5be9b]">
                   <svg viewBox="0 0 36 36" fill="none" className="w-9 h-9" stroke="currentColor" strokeWidth="1.2">
@@ -267,36 +267,36 @@ export default function AboutPage() {
                   </svg>
                 </div>
                 <h3 className="text-[11px] uppercase tracking-[0.22em] text-[#f0e2ce] font-medium mb-2">
-                  PREMIUM WOOD
+                  BASINS • SCULPTURAL BY NATURE
                 </h3>
-                <p className="text-xs text-[#a99a83] font-light leading-relaxed max-w-[220px]">
-                  Hand-selected, durable hardwood for lasting beauty.
+                <p className="text-xs text-[#a99a83] font-light leading-relaxed max-w-[230px]">
+                  Our signature wooden basins celebrate the beauty of natural grain and organic forms, alongside designer basins of contemporary elegance.
                 </p>
               </div>
 
-              {/* Pillar 2: Signature Finishes */}
+              {/* Pillar 2: Taps */}
               <div className="pt-6 md:pt-0 md:px-8 flex flex-col items-center text-center justify-center">
                 <div className="w-10 h-10 mb-4 flex items-center justify-center text-[#d5be9b]">
                   <Layers className="w-8 h-8 stroke-[1.2]" />
                 </div>
                 <h3 className="text-[11px] uppercase tracking-[0.22em] text-[#f0e2ce] font-medium mb-2">
-                  SIGNATURE FINISHES
+                  TAPS • DISTINCTIVE IN EVERY DETAIL
                 </h3>
                 <p className="text-xs text-[#a99a83] font-light leading-relaxed max-w-[230px]">
-                  Distinctive coatings, including our signature green, copper and matte tones.
+                  Elegant proportions, expressive forms and refined finishes selected to complement beautiful basins.
                 </p>
               </div>
 
-              {/* Pillar 3: Sculptural Design */}
+              {/* Pillar 3: Accessories */}
               <div className="pt-6 md:pt-0 md:pl-8 flex flex-col items-center text-center justify-center">
                 <div className="w-10 h-10 mb-4 flex items-center justify-center text-[#d5be9b]">
                   <InfinityIcon className="w-9 h-9 stroke-[1.2]" />
                 </div>
                 <h3 className="text-[11px] uppercase tracking-[0.22em] text-[#f0e2ce] font-medium mb-2">
-                  SCULPTURAL DESIGN
+                  ACCESSORIES • THE FINISHING TOUCH
                 </h3>
-                <p className="text-xs text-[#a99a83] font-light leading-relaxed max-w-[220px]">
-                  Organic forms that bring warmth and character to modern spaces.
+                <p className="text-xs text-[#a99a83] font-light leading-relaxed max-w-[230px]">
+                  A curated selection of refined bathroom accessories, coordinated basin wastes and complementary fittings that bring harmony to every detail.
                 </p>
               </div>
             </div>
@@ -332,17 +332,17 @@ export default function AboutPage() {
           <div className="relative z-10 w-full max-w-[1536px] mx-auto px-6 sm:px-10 lg:px-16 py-16 sm:py-20 flex justify-end">
             <div className="w-full lg:w-[44%] xl:w-[42%] bg-[#0c0a08]/75 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none p-6 sm:p-8 lg:p-0 rounded">
               <div className="mb-4 flex items-center gap-3.5 text-[11px] uppercase tracking-[0.28em] text-[#d5be9b]">
-                <span>CRAFTSMANSHIP</span>
+                <span>FOR THE SPACES YOU ENVISION</span>
                 <span className="h-px w-14 bg-[#8c7657]/70" />
               </div>
 
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-[46px] text-[#f4ead9] font-normal leading-[1.1] mb-5">
-                Handcrafted <br />
-                with Purpose.
+                Spaces That Deserve <br />
+                Something Exceptional.
               </h2>
 
               <p className="text-xs sm:text-sm text-[#c7b8a1] font-light leading-relaxed max-w-md">
-                Each MOSAKA basin is shaped, refined and finished by skilled artisans, combining traditional woodcraft with modern precision and finishing technology.
+                From private residences and luxury villas to boutique hotels and design-led interiors, MOSAKA offers distinctive bathroom pieces for spaces that deserve something exceptional. We welcome collaborations with architects, interior designers, developers and homeowners.
               </p>
             </div>
           </div>
@@ -433,16 +433,16 @@ export default function AboutPage() {
           <div className="relative z-10 w-full max-w-[1536px] mx-auto px-6 sm:px-10 lg:px-16 py-16 sm:py-20 flex justify-end">
             <div className="w-full lg:w-[44%] xl:w-[42%] bg-[#0c0a08]/75 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none p-6 sm:p-8 lg:p-0 rounded">
               <div className="mb-4 flex items-center gap-3.5 text-[11px] uppercase tracking-[0.28em] text-[#d5be9b]">
-                <span>THE MOSAKA EXPERIENCE</span>
+                <span>DUBAI, UNITED ARAB EMIRATES</span>
                 <span className="h-px w-14 bg-[#8c7657]/70" />
               </div>
 
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-[46px] text-[#f4ead9] font-normal leading-[1.1] mb-5">
-                More Than a Basin.
+                Moments of Wellbeing.
               </h2>
 
               <p className="text-xs sm:text-sm text-[#c7b8a1] font-light leading-relaxed mb-7 max-w-md">
-                A cohesive collection of basins, taps and accessories for thoughtfully designed bathrooms.
+                Beautifully considered pieces that transform everyday rituals into moments of wellbeing.
               </p>
 
               <Link

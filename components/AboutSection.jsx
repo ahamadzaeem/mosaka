@@ -139,21 +139,21 @@ export default function AboutSection() {
           {/* Left: Brand Statement (~42% width) */}
           <div className="lg:col-span-5">
             <span className="about-text-fade text-xs sm:text-sm uppercase tracking-[0.3em] text-white/90 font-medium block mb-5">
-              ABOUT MOSAKA
+              THE MOSAKA STORY
             </span>
 
             {/* Editorial Masked Headline Lines */}
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-[68px] text-white font-normal leading-[1.08] mb-7">
+            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] text-white font-normal leading-[1.08] mb-7">
               <span className="block overflow-hidden">
-                <span className="about-headline-line block">Nature creates.</span>
+                <span className="about-headline-line block">Exceptional spaces</span>
               </span>
               <span className="block overflow-hidden">
-                <span className="about-headline-line block">MOSAKA curates.</span>
+                <span className="about-headline-line block">deserve extraordinary pieces.</span>
               </span>
             </h2>
 
             <p className="about-text-fade text-stone-300 text-sm sm:text-base lg:text-lg font-light leading-relaxed mb-9 max-w-lg">
-              At Mosaka Bathware, we believe a basin can be more than a functional element. It can be the defining feature of a space.
+              At MOSAKA Bathware, we bring together a curated collection of sculptural basins, distinctive designer taps and refined accessories, selected for their individuality, craftsmanship and design appeal.
             </p>
 
             <Link
@@ -226,9 +226,9 @@ export default function AboutSection() {
 
             <p className="about-text-fade mt-7 pt-5 border-t border-white/10 text-sm sm:text-[15px] text-stone-400 font-light leading-relaxed">
               <span className="text-[#d5be9b] uppercase tracking-[0.22em] text-xs font-medium mr-2">
-                100% Solid Teakwood •
+                Sculptural by Nature •
               </span>
-              Every shade is hand-carved from seasoned Grade-A teak and individually tinted, revealing the natural organic wood grain beneath a waterproof marine sealant.
+              Our signature wooden basins celebrate the beauty of natural grain and organic forms, bringing warmth and individuality to every space.
             </p>
           </div>
         </div>
