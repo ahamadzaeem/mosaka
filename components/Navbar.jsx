@@ -161,12 +161,13 @@ export default function Navbar() {
             >
               About
             </Link>
-            <button
-              onClick={() => handleNavClick('footer')}
+            <Link
+              href="/contact"
+              onClick={() => setMobileMenuOpen(false)}
               className="text-left text-stone-300 hover:text-gold-300 py-1"
             >
               Contact
-            </button>
+            </Link>
           </nav>
         </div>
       )}
