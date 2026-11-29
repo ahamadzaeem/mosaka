@@ -1,8 +1,17 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
-export default function Hero() {
+export default function Hero({ isReady = true }) {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    if (isReady && videoRef.current) {
+      videoRef.current.currentTime = 0;
+      videoRef.current.play().catch(() => {});
+    }
+  }, [isReady]);
+
   return (
     <section
       id="hero"
@@ -11,8 +20,8 @@ export default function Hero() {
       {/* Framed Video Container with Rounded Top Corners */}
       <div className="relative w-full h-full overflow-hidden rounded-t-2xl sm:rounded-t-[24px] bg-[#0a0a09]">
         <video
+          ref={videoRef}
           src="/hero_loop.mp4"
-          autoPlay
           muted
           loop
           playsInline
