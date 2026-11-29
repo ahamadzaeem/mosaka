@@ -315,7 +315,7 @@ export default function Collections() {
             {collectionsData.map((item, index) => (
               <div
                 key={item.id}
-                onClick={() => router.push(`/shop`)}
+                onClick={() => router.push(`/shop?category=${encodeURIComponent(item.categoryParam)}`)}
                 style={{ zIndex: 30 - index * 10 }}
                 className="collection-col-item group cursor-pointer flex flex-col p-5 sm:p-6 rounded-xl bg-[#0e0d0b] border border-white/[0.08] hover:border-gold-400/35 hover:bg-[#141210] transition-colors duration-500 shadow-[0_24px_60px_rgba(0,0,0,0.9)] hover:shadow-[0_0_35px_rgba(200,169,110,0.16)] will-change-transform"
               >
