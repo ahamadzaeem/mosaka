@@ -67,38 +67,8 @@ export default function Navbar() {
             : 'bg-transparent'
         }`}
       >
-        {/* Left Wings: Navigation Links */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-xs uppercase tracking-[0.2em] font-medium z-10">
-          <Link
-            href="/"
-            className={`transition-colors py-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] ${
-              isHome ? 'text-white font-semibold' : 'text-stone-300 hover:text-white'
-            }`}
-          >
-            Home
-          </Link>
-
-          <Link
-            href="/shop"
-            className={`transition-colors py-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] ${
-              pathname.startsWith('/shop') ? 'text-gold-300 font-semibold' : 'text-stone-300 hover:text-white'
-            }`}
-          >
-            Shop
-          </Link>
-
-          <Link
-            href="/about"
-            className={`transition-colors py-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] ${
-              pathname === '/about' ? 'text-gold-300 font-semibold' : 'text-stone-300 hover:text-white'
-            }`}
-          >
-            About
-          </Link>
-        </nav>
-
-        {/* Mobile menu toggle (Left on mobile) */}
-        <div className="flex md:hidden items-center z-10">
+        {/* Menu toggle (Left on all screen sizes) */}
+        <div className="flex items-center z-10">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2 text-white hover:text-gold-300 transition-colors drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
@@ -193,9 +163,9 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
+      {/* Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="pointer-events-auto md:hidden bg-[#0a0a09]/95 backdrop-blur-xl border-b border-white/10 px-6 py-8 animate-fade-in">
+        <div className="pointer-events-auto bg-[#0a0a09]/95 backdrop-blur-xl border-b border-white/10 px-6 sm:px-10 lg:px-14 py-8 animate-fade-in">
           <nav className="flex flex-col gap-5 text-sm uppercase tracking-[0.2em]">
             <Link
               href="/"
