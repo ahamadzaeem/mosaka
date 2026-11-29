@@ -108,35 +108,8 @@ export default function Navbar() {
 
         {/* Right Wings: Navigation Links & Actions */}
         <div className="flex items-center gap-5 sm:gap-7 lg:gap-8 z-10">
-          <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-xs uppercase tracking-[0.2em] font-medium">
-            <button
-              onClick={() => handleNavClick('complete-space')}
-              className="text-stone-300 hover:text-white transition-colors drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] py-1"
-            >
-              Spaces
-            </button>
-
-            <button
-              onClick={() => handleNavClick('footer')}
-              className="text-stone-300 hover:text-white transition-colors drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] py-1"
-            >
-              Contact
-            </button>
-
-            {/* Book Now / Enquire CTA */}
-            <button
-              onClick={() => openEnquiry('Direct Website Inquiry')}
-              className="flex items-center gap-1.5 text-white hover:text-gold-300 transition-colors py-1 font-semibold group drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
-            >
-              <span>Book Now</span>
-              <span className="text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                ↗
-              </span>
-            </button>
-          </nav>
-
           {/* Icons: Search & Cart */}
-          <div className="flex items-center gap-3 sm:gap-4 pl-2 border-l border-white/20">
+          <div className="flex items-center gap-3 sm:gap-4">
             <button
               onClick={() => setIsSearchOpen(true)}
               className="p-1.5 text-stone-200 hover:text-white transition-colors drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
