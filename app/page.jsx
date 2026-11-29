@@ -13,7 +13,6 @@ import Collections from '../components/Collections';
 import AboutSection from '../components/AboutSection';
 import FeaturedPieces from '../components/FeaturedPieces';
 import CompleteTheSpace from '../components/CompleteTheSpace';
-import EnquiryBanner from '../components/EnquiryBanner';
 import Footer from '../components/Footer';
 import CartDrawer from '../components/CartDrawer';
 import SearchModal from '../components/SearchModal';
@@ -74,7 +73,6 @@ function PageContent() {
         <AboutSection />
         <FeaturedPieces />
         <CompleteTheSpace />
-        <EnquiryBanner />
       </main>
       <Footer />
 
