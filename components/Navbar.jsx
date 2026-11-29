@@ -138,7 +138,7 @@ export default function Navbar() {
 
       {/* Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="pointer-events-auto bg-[#0a0a09]/95 backdrop-blur-xl border-b border-white/10 px-6 sm:px-10 lg:px-14 py-8 animate-fade-in">
+        <div className="pointer-events-auto w-full sm:w-72 bg-[#0a0a09]/95 backdrop-blur-xl border-b sm:border-r border-white/10 sm:rounded-br-xl px-6 sm:px-10 py-8 shadow-2xl animate-fade-in">
           <nav className="flex flex-col gap-5 text-sm uppercase tracking-[0.2em]">
             <Link
               href="/"
