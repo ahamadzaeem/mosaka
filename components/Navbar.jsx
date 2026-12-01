@@ -81,14 +81,14 @@ export default function Navbar() {
         {/* ============================================================== */}
         {/* CENTER WHITE NOTCH: Bleeds directly from the top white border  */}
         {/* ============================================================== */}
-        <div className="absolute left-1/2 -translate-x-1/2 top-0 z-20 w-[220px] sm:w-[260px] md:w-[280px] h-[64px] sm:h-[72px] md:h-[76px]">
+        <div className="absolute left-1/2 -translate-x-1/2 top-0 z-20 w-[230px] sm:w-[270px] md:w-[300px] h-14 sm:h-16">
           <svg
             viewBox="0 0 220 56"
             preserveAspectRatio="none"
             className="w-full h-full drop-shadow-[0_4px_16px_rgba(0,0,0,0.25)]"
           >
             <path
-              d="M 0,0 L 20,44 Q 25,54 36,54 L 184,54 Q 195,54 200,44 L 220,0 Z"
+              d="M 0,0 L 20,46 Q 25,56 36,56 L 184,56 Q 195,56 200,46 L 220,0 Z"
               fill="#ffffff"
             />
           </svg>
@@ -96,12 +96,12 @@ export default function Navbar() {
           {/* Official Brand Logo */}
           <Link
             href="/"
-            className="absolute inset-0 flex items-center justify-center pb-2 px-3 cursor-pointer group"
+            className="absolute inset-0 flex items-center justify-center pb-0.5 px-3 cursor-pointer group"
           >
             <img
               src="/images/mosaka_logo.png"
               alt="MOSAKA BATHWARE"
-              className="h-9 sm:h-11 md:h-12 w-auto max-w-[92%] object-contain group-hover:opacity-75 transition-opacity drop-shadow-sm"
+              className="h-11 sm:h-12 md:h-[52px] w-auto max-w-[94%] object-contain group-hover:opacity-75 transition-opacity drop-shadow-sm"
             />
           </Link>
         </div>
