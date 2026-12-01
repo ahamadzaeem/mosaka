@@ -334,7 +334,7 @@ export default function ProductDetailClient({ product, pairedProducts }) {
                       className="flex-grow flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#c5a059] hover:bg-[#d4af37] disabled:opacity-50 text-stone-950 text-xs uppercase tracking-[0.2em] font-semibold rounded-[2px] transition-all shadow-[0_4px_24px_rgba(197,160,89,0.3)]"
                     >
                       <ShoppingBag className="w-4 h-4 stroke-[2]" />
-                      <span>{isAvailable ? 'Add to Project Bag' : 'Sold Out'}</span>
+                      <span>{isAvailable ? 'Add to Bag' : 'Sold Out'}</span>
                     </button>
                   </div>
 
@@ -597,7 +597,7 @@ export default function ProductDetailClient({ product, pairedProducts }) {
                         <button
                           onClick={() => addToCart(paired)}
                           className="p-2 rounded bg-white/5 hover:bg-gold-400 hover:text-stone-950 text-stone-300 transition-all"
-                          title="Add to project"
+                          title="Add to bag"
                         >
                           <ShoppingBag className="w-3.5 h-3.5" />
                         </button>
