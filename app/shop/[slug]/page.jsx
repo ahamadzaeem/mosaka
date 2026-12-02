@@ -3,7 +3,7 @@ import { readProductBySlug } from '../../../lib/productsStore';
 import ProductDetailClient from './ProductDetailClient';
 import { notFound } from 'next/navigation';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 const getCachedProduct = cache(async (slug) => readProductBySlug(slug));
 

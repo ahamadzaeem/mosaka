@@ -34,23 +34,35 @@ export const CartProvider = ({ children }) => {
   };
 
   const refreshProducts = async () => {
-    setProductsLoading(true);
     try {
-      const res = await fetch('/api/products', { cache: 'no-store' });
+      const res = await fetch('/api/products');
       const data = await res.json();
-      setLiveProducts(Array.isArray(data?.products) ? data.products : []);
+      const list = Array.isArray(data?.products) ? data.products : [];
+      setLiveProducts(list);
+      try {
+        localStorage.setItem('mosaka_products_cache', JSON.stringify(list));
+      } catch {}
     } catch {
-      setLiveProducts([]);
+      // keep cached products if network fails
     } finally {
       setProductsLoading(false);
     }
   };
 
-  // Hydrate cart and fetch products from local /api/products
+  // Hydrate cart + cached products immediately, then refresh in background
   useEffect(() => {
     try {
       const saved = localStorage.getItem('mosaka_cart');
       if (saved) setCart(JSON.parse(saved));
+
+      const cachedProducts = localStorage.getItem('mosaka_products_cache');
+      if (cachedProducts) {
+        const parsed = JSON.parse(cachedProducts);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setLiveProducts(parsed);
+          setProductsLoading(false);
+        }
+      }
     } catch {}
 
     refreshProducts();
