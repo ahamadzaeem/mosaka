@@ -35,70 +35,31 @@ export default function Footer() {
           </div>
 
           {/* Column 2: COLLECTIONS */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-4">
             <h4 className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white mb-5">
               COLLECTIONS
             </h4>
             <ul className="space-y-2.5 text-xs font-light text-stone-400">
               <li>
-                <button onClick={() => scrollTo('collections')} className="hover:text-white transition-colors">
-                  Wooden Basins
-                </button>
+                <a href="/shop?category=Basins" className="hover:text-white transition-colors">
+                  Basins
+                </a>
               </li>
               <li>
-                <button onClick={() => scrollTo('collections')} className="hover:text-white transition-colors">
-                  Copper & Brass
-                </button>
+                <a href="/shop?category=Taps" className="hover:text-white transition-colors">
+                  Taps
+                </a>
               </li>
               <li>
-                <button onClick={() => scrollTo('collections')} className="hover:text-white transition-colors">
-                  Statement Basins
-                </button>
-              </li>
-              <li>
-                <button onClick={() => scrollTo('collections')} className="hover:text-white transition-colors">
-                  Tapware
-                </button>
-              </li>
-              <li>
-                <button onClick={() => scrollTo('collections')} className="hover:text-white transition-colors">
+                <a href="/shop?category=Accessories" className="hover:text-white transition-colors">
                   Accessories
-                </button>
+                </a>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: COMPANY */}
-          <div className="lg:col-span-2">
-            <h4 className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white mb-5">
-              COMPANY
-            </h4>
-            <ul className="space-y-2.5 text-xs font-light text-stone-400">
-              <li>
-                <button onClick={() => scrollTo('about')} className="hover:text-white transition-colors">
-                  About Mosaka
-                </button>
-              </li>
-              <li>
-                <button onClick={() => openEnquiry('Contact MOSAKA')} className="hover:text-white transition-colors">
-                  Contact
-                </button>
-              </li>
-              <li>
-                <button onClick={() => openEnquiry('Projects & Trade Sourcing')} className="hover:text-white transition-colors">
-                  Projects & Trade
-                </button>
-              </li>
-              <li>
-                <button onClick={() => openEnquiry('Care & Maintenance Protocols')} className="hover:text-white transition-colors">
-                  Care & Maintenance
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: GET IN TOUCH */}
-          <div className="lg:col-span-3">
+          {/* Column 3: GET IN TOUCH */}
+          <div className="lg:col-span-4">
             <h4 className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white mb-5">
               GET IN TOUCH
             </h4>
