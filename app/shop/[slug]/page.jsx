@@ -1,4 +1,4 @@
-import { readProducts } from '../../../lib/productsStore';
+import { readProductBySlug } from '../../../lib/productsStore';
 import ProductDetailClient from './ProductDetailClient';
 import { notFound } from 'next/navigation';
 
@@ -6,8 +6,7 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
-  const products = await readProducts();
-  const product = products.find((p) => p.slug === resolvedParams?.slug) || null;
+  const product = await readProductBySlug(resolvedParams?.slug);
 
   if (!product) {
     return {
@@ -31,8 +30,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ProductPage({ params }) {
   const resolvedParams = await params;
-  const products = await readProducts();
-  const product = products.find((p) => p.slug === resolvedParams?.slug) || null;
+  const product = await readProductBySlug(resolvedParams?.slug);
 
   if (!product) {
     notFound();
