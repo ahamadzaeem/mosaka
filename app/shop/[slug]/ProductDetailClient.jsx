@@ -178,31 +178,6 @@ export default function ProductDetailClient({ product, pairedProducts }) {
               )}
 
               {/* Trust Badges */}
-              <div className="grid grid-cols-3 gap-3 p-4 rounded-[4px] bg-white/[0.02] border border-white/5 text-center mt-2">
-                <div className="flex flex-col items-center justify-center p-2">
-                  <Sparkles className="w-4 h-4 text-[#c5a059] mb-1.5" />
-                  <span className="text-[10px] uppercase tracking-wider text-stone-300 font-medium">
-                    Artisan Carved
-                  </span>
-                  <span className="text-[9px] text-stone-500">100% Unique Grain</span>
-                </div>
-
-                <div className="flex flex-col items-center justify-center p-2 border-x border-white/5">
-                  <Shield className="w-4 h-4 text-[#c5a059] mb-1.5" />
-                  <span className="text-[10px] uppercase tracking-wider text-stone-300 font-medium">
-                    10-Year Warranty
-                  </span>
-                  <span className="text-[9px] text-stone-500">Hydro-Shield Protected</span>
-                </div>
-
-                <div className="flex flex-col items-center justify-center p-2">
-                  <Truck className="w-4 h-4 text-[#c5a059] mb-1.5" />
-                  <span className="text-[10px] uppercase tracking-wider text-stone-300 font-medium">
-                    White-Glove Delivery
-                  </span>
-                  <span className="text-[9px] text-stone-500">Dubai & Worldwide</span>
-                </div>
-              </div>
             </div>
 
             {/* RIGHT COLUMN: Product Information & Atelier Actions (5 cols) */}
