@@ -606,7 +606,7 @@ function ShopPageContent() {
 
                         <div className="flex items-center gap-3 pt-1">
                           <p className="whitespace-nowrap text-sm font-medium text-[#e3c59d] tracking-wide">
-                            {product.priceFormatted}
+                            {product.priceFormatted || `AED ${Number(product.price || 0).toLocaleString()}`}
                           </p>
 
                           <div className="w-8 h-8 rounded-full border border-white/20 group-hover:border-[#d5be9b] flex items-center justify-center text-stone-400 group-hover:text-[#d5be9b] transition-colors">
@@ -726,7 +726,7 @@ function ShopPageContent() {
                   {selectedProduct.description}
                 </p>
                 <p className="mt-6 font-serif text-2xl text-[#e4c59d]">
-                  {selectedProduct.priceFormatted}
+                  {selectedProduct.priceFormatted || `AED ${Number(selectedProduct.price || 0).toLocaleString()}`}
                 </p>
               </div>
 
