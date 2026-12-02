@@ -338,24 +338,52 @@ export default function ProductDetailClient({ product, pairedProducts }) {
                     </button>
                   </div>
 
-                  {/* Direct Shopify Buy Now */}
-                  <button
-                    onClick={() => buyNow(product, quantity, selectedVariant)}
-                    disabled={!isAvailable || isCheckingOut}
-                    className="w-full py-3.5 px-6 bg-white/10 hover:bg-white/15 border border-[#c5a059]/40 text-[#e6ca85] hover:text-white text-xs uppercase tracking-[0.2em] font-semibold rounded-[2px] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
-                  >
-                    {isCheckingOut ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Preparing Shopify Checkout...</span>
-                      </>
-                    ) : (
-                      <>
+                  {/* Buy Now on Platforms (Amazon, Noon, etc.) */}
+                  {Array.isArray(product.buyLinks) && product.buyLinks.length > 0 ? (
+                    <div className="space-y-2.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (product.buyLinks.length === 1) {
+                            window.open(product.buyLinks[0].url, '_blank', 'noopener,noreferrer');
+                          } else {
+                            setShowPlatforms((prev) => !prev);
+                          }
+                        }}
+                        disabled={!isAvailable}
+                        className="w-full py-3.5 px-6 bg-white/10 hover:bg-white/15 border border-[#c5a059]/40 text-[#e6ca85] hover:text-white text-xs uppercase tracking-[0.2em] font-semibold rounded-[2px] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                      >
                         <Zap className="w-3.5 h-3.5" />
-                        <span>Buy Now — Instant Checkout</span>
-                      </>
-                    )}
-                  </button>
+                        <span>Buy Now</span>
+                      </button>
+
+                      {(showPlatforms || product.buyLinks.length > 1) && (
+                        <div className="grid grid-cols-2 gap-2 pt-1">
+                          {product.buyLinks.map((link, idx) => (
+                            <a
+                              key={idx}
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="py-2.5 px-4 bg-[#141312] hover:bg-[#1e1c1a] border border-white/15 hover:border-[#c5a059]/60 text-white text-xs uppercase tracking-[0.18em] font-medium rounded-[2px] transition-all flex items-center justify-center gap-1.5"
+                            >
+                              <span>Buy on {link.platform}</span>
+                              <span>↗</span>
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <button
+                      onClick={() => openEnquiry(`Buy Now: ${product.name}`)}
+                      disabled={!isAvailable}
+                      className="w-full py-3.5 px-6 bg-white/10 hover:bg-white/15 border border-[#c5a059]/40 text-[#e6ca85] hover:text-white text-xs uppercase tracking-[0.2em] font-semibold rounded-[2px] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                    >
+                      <Zap className="w-3.5 h-3.5" />
+                      <span>Buy Now</span>
+                    </button>
+                  )}
 
                   <button
                     onClick={() => openEnquiry(`Project Inquiry: ${product.name} (${quantity} units)`)}

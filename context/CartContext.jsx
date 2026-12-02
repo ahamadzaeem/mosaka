@@ -41,40 +41,27 @@ export const CartProvider = ({ children }) => {
     );
   };
 
-  // Hydrate cart and fetch live Shopify products
+  const refreshProducts = async () => {
+    setProductsLoading(true);
+    try {
+      const res = await fetch('/api/products', { cache: 'no-store' });
+      const data = await res.json();
+      setLiveProducts(Array.isArray(data?.products) ? data.products : []);
+    } catch {
+      setLiveProducts([]);
+    } finally {
+      setProductsLoading(false);
+    }
+  };
+
+  // Hydrate cart and fetch products from local /api/products
   useEffect(() => {
     try {
       const saved = localStorage.getItem('mosaka_cart');
       if (saved) setCart(JSON.parse(saved));
-
-      const savedCartId = localStorage.getItem('mosaka_shopify_cart_id');
-      if (savedCartId) {
-        setShopifyCartId(savedCartId);
-        getShopifyCart(savedCartId).then((sc) => {
-          if (sc?.checkoutUrl) {
-            setShopifyCheckoutUrl(sc.checkoutUrl);
-            syncLineIdsFromShopifyCart(sc);
-          } else {
-            localStorage.removeItem('mosaka_shopify_cart_id');
-            setShopifyCartId(null);
-          }
-        });
-      }
     } catch {}
 
-    setProductsLoading(true);
-    getShopifyProducts(50)
-      .then((shopifyList) => {
-        setShopifyConnected(true);
-        setLiveProducts(Array.isArray(shopifyList) ? shopifyList : []);
-      })
-      .catch(() => {
-        setShopifyConnected(false);
-        setLiveProducts([]);
-      })
-      .finally(() => {
-        setProductsLoading(false);
-      });
+    refreshProducts();
   }, []);
 
   useEffect(() => {
@@ -306,6 +293,7 @@ export const CartProvider = ({ children }) => {
         setNotification,
         products: liveProducts,
         productsLoading,
+        refreshProducts,
       }}
     >
       {children}

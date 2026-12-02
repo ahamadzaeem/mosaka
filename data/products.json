@@ -1,0 +1,63 @@
+[
+  {
+    "id": "mosaka-basin-01",
+    "slug": "teak-sculptural-basin",
+    "name": "Teak Sculptural Basin",
+    "category": "Basins",
+    "subcategory": "Wooden Basins",
+    "price": 4200,
+    "material": "Solid Indonesian Teak",
+    "finish": "Natural Hand-Rubbed Oil",
+    "tagline": "Hand-carved organic grain, sealed for enduring water resistance.",
+    "description": "Our signature wooden basin celebrates the beauty of natural grain and organic forms, bringing warmth and individuality to every space.",
+    "dimensions": "520 × 380 × 145 mm",
+    "image": "/images/col_wood_exact_match.jpg",
+    "images": ["/images/col_wood_exact_match.jpg"],
+    "inStock": true,
+    "buyLinks": [
+      { "platform": "Amazon", "url": "https://www.amazon.ae" },
+      { "platform": "Noon", "url": "https://www.noon.com" }
+    ]
+  },
+  {
+    "id": "mosaka-tap-01",
+    "slug": "aurelia-swan-brass-tap",
+    "name": "Aurelia Swan Brass Tap",
+    "category": "Taps",
+    "subcategory": "Deck-Mounted Taps",
+    "price": 2850,
+    "material": "Solid Brushed Brass",
+    "finish": "Brushed Gold",
+    "tagline": "Expressive sculptural form with precision ceramic cartridge.",
+    "description": "Elegant proportions, expressive forms and refined finishes. Our designer taps are selected to complement beautiful basins and bring a unique character to the bathroom.",
+    "dimensions": "295 mm Height · 165 mm Spout Reach",
+    "image": "/images/col_taps_category.jpg",
+    "images": ["/images/col_taps_category.jpg"],
+    "inStock": true,
+    "buyLinks": [
+      { "platform": "Amazon", "url": "https://www.amazon.ae" },
+      { "platform": "Noon", "url": "https://www.noon.com" }
+    ]
+  },
+  {
+    "id": "mosaka-acc-01",
+    "slug": "classical-brushed-brass-accessory-set",
+    "name": "Classical Brushed Brass Accessory Set",
+    "category": "Accessories",
+    "subcategory": "Bathroom Accessories",
+    "price": 1650,
+    "material": "Solid Brass & Frosted Glass",
+    "finish": "Brushed Gold",
+    "tagline": "Coordinated towel ring, rail, dispenser, and holders.",
+    "description": "A curated selection of refined bathroom accessories, coordinated basin wastes and complementary fittings that bring harmony to every detail.",
+    "dimensions": "Complete 6-Piece Wall-Mounted Suite",
+    "image": "/images/col_accessories_category.jpg",
+    "images": ["/images/col_accessories_category.jpg"],
+    "inStock": true,
+    "buyLinks": [
+      { "platform": "Amazon", "url": "https://www.amazon.ae" },
+      { "platform": "Noon", "url": "https://www.noon.com" }
+    ]
+  }
+]
+
