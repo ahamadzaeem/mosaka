@@ -42,7 +42,46 @@ function AdminPortalContent() {
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
   const [toast, setToast] = useState(null);
+
+  const handleImageUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingImage(true);
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 1200;
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          if (width > height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        setForm((prev) => ({ ...prev, image: dataUrl }));
+        setUploadingImage(false);
+        showToast('Image uploaded');
+      };
+      img.onerror = () => {
+        setUploadingImage(false);
+        showToast('Invalid image file');
+      };
+      img.src = ev.target?.result;
+    };
+    reader.readAsDataURL(file);
+  };
 
   const showToast = (msg) => {
     setToast(msg);
@@ -430,15 +469,26 @@ function AdminPortalContent() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[11px] uppercase tracking-[0.18em] text-stone-400 mb-1.5">
-                    Image URL
+                    Product Image (Upload or URL)
                   </label>
-                  <input
-                    type="text"
-                    value={form.image}
-                    onChange={(e) => setForm({ ...form, image: e.target.value })}
-                    placeholder="/images/..."
-                    className="w-full bg-[#0a0a09] border border-white/10 rounded px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400/60"
-                  />
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      value={form.image}
+                      onChange={(e) => setForm({ ...form, image: e.target.value })}
+                      placeholder="/images/..."
+                      className="flex-1 bg-[#0a0a09] border border-white/10 rounded px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400/60"
+                    />
+                    <label className="px-3.5 py-2.5 bg-white/10 hover:bg-white/15 border border-white/15 rounded text-xs uppercase tracking-wider text-gold-300 cursor-pointer whitespace-nowrap">
+                      {uploadingImage ? 'Uploading...' : 'Upload'}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleImageUpload}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
                 </div>
 
                 <div>
