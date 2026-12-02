@@ -285,35 +285,6 @@ export default function ProductDetailClient({ product, pairedProducts }) {
                 </div>
 
                 <div className="flex flex-col gap-3 mb-8">
-                  <div className="flex items-center gap-3">
-                    <div className="flex items-center border border-white/15 rounded bg-white/5">
-                      <button
-                        onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                        className="px-3.5 py-3 text-stone-300 hover:text-white transition-colors"
-                      >
-                        -
-                      </button>
-                      <span className="px-3 py-3 text-xs font-semibold text-white min-w-[36px] text-center">
-                        {quantity}
-                      </span>
-                      <button
-                        onClick={() => setQuantity(quantity + 1)}
-                        className="px-3.5 py-3 text-stone-300 hover:text-white transition-colors"
-                      >
-                        +
-                      </button>
-                    </div>
-
-                    <button
-                      onClick={() => addToCart(product, quantity, selectedVariant)}
-                      disabled={!isAvailable}
-                      className="flex-grow flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#c5a059] hover:bg-[#d4af37] disabled:opacity-50 text-stone-950 text-xs uppercase tracking-[0.2em] font-semibold rounded-[2px] transition-all shadow-[0_4px_24px_rgba(197,160,89,0.3)]"
-                    >
-                      <ShoppingBag className="w-4 h-4 stroke-[2]" />
-                      <span>{isAvailable ? 'Add to Bag' : 'Sold Out'}</span>
-                    </button>
-                  </div>
-
                   {/* Buy Now on Platforms (Amazon, Noon, etc.) */}
                   {Array.isArray(product.buyLinks) && product.buyLinks.length > 0 ? (
                     <div className="space-y-2.5">
@@ -361,13 +332,17 @@ export default function ProductDetailClient({ product, pairedProducts }) {
                     </button>
                   )}
 
-                  <button
-                    onClick={() => openEnquiry(`Project Inquiry: ${product.name} (${quantity} units)`)}
+                  <a
+                    href={`https://wa.me/971504383675?text=${encodeURIComponent(
+                      `Hello MOSAKA, I would like to enquire about:\n*${product.name}*\nCategory: ${product.category}\nPrice: AED ${Number(product.price || 0).toLocaleString()}`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-full py-3.5 px-6 border border-white/20 hover:border-gold-300 hover:bg-white/5 text-stone-200 hover:text-gold-300 text-xs uppercase tracking-[0.2em] font-medium rounded-[2px] transition-all text-center flex items-center justify-center gap-2"
                   >
-                    <span>Enquire for Architectural / Villa Project</span>
+                    <span>Enquire on WhatsApp</span>
                     <span>↗</span>
-                  </button>
+                  </a>
                 </div>
 
                 <div className="flex items-center justify-between text-xs text-stone-500 pt-4 border-t border-white/10">

@@ -108,7 +108,7 @@ export default function Navbar() {
 
         {/* Right Wings: Navigation Links & Actions */}
         <div className="flex items-center gap-5 sm:gap-7 lg:gap-8 z-10">
-          {/* Icons: Search & Cart */}
+          {/* Icons: Search */}
           <div className="flex items-center gap-3 sm:gap-4">
             <button
               onClick={() => setIsSearchOpen(true)}
@@ -117,20 +117,6 @@ export default function Navbar() {
               aria-label="Search"
             >
               <Search className="w-6 h-6 stroke-[1.8]" />
-            </button>
-
-            <button
-              onClick={() => setIsCartOpen(true)}
-              className="relative p-1.5 text-stone-200 hover:text-white transition-colors drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
-              title="Cart"
-              aria-label="Cart"
-            >
-              <ShoppingBag className="w-6 h-6 stroke-[1.8]" />
-              {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1.5 w-4 h-4 rounded-full bg-gold-400 text-stone-950 text-[10px] font-bold flex items-center justify-center animate-pulse">
-                  {cartCount}
-                </span>
-              )}
             </button>
           </div>
         </div>
