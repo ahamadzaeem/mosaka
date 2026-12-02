@@ -56,10 +56,12 @@ function ContactContent() {
                 </div>
                 <div>
                   <p className="text-[11px] uppercase tracking-[0.2em] text-stone-400 mb-1">
-                    Showroom &amp; Studio
+                    MOSAKA FZE LLC
                   </p>
-                  <p className="text-base text-white font-light">
-                    Meydan Grandstand, Dubai, UAE
+                  <p className="text-base text-white font-light leading-relaxed">
+                    BC-895126, 26th Floor<br />
+                    Amber Gem Tower<br />
+                    Ajman, United Arab Emirates
                   </p>
                 </div>
               </div>
@@ -94,10 +96,10 @@ function ContactContent() {
                     Email
                   </p>
                   <a
-                    href="mailto:info@mosakabathware.com"
+                    href="mailto:info@mosaka.ae"
                     className="text-base text-white hover:text-gold-300 transition-colors font-light"
                   >
-                    info@mosakabathware.com
+                    info@mosaka.ae
                   </a>
                 </div>
               </div>

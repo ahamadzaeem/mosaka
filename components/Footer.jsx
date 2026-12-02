@@ -108,7 +108,7 @@ export default function Footer() {
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                   <circle cx="12" cy="10" r="3"></circle>
                 </svg>
-                <span>Meydan Grandstand, Dubai, UAE</span>
+                <span>MOSAKA FZE LLC · BC-895126, 26th Floor, Amber Gem Tower, Ajman, UAE</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <svg className="w-3.5 h-3.5 text-stone-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -123,8 +123,8 @@ export default function Footer() {
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                   <polyline points="22,6 12,13 2,6"></polyline>
                 </svg>
-                <a href="mailto:info@mosakabathware.com" className="hover:text-white transition-colors">
-                  info@mosakabathware.com
+                <a href="mailto:info@mosaka.ae" className="hover:text-white transition-colors">
+                  info@mosaka.ae
                 </a>
               </li>
             </ul>
