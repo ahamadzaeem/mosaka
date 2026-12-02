@@ -45,6 +45,7 @@ export default function ProductDetailClient({ product, pairedProducts }) {
   }, [product]);
 
   const [selectedOptions, setSelectedOptions] = useState(initialOptions);
+  const [showPlatforms, setShowPlatforms] = useState(false);
 
   // Resolve matching Shopify variant
   const selectedVariant = useMemo(() => {
