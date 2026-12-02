@@ -3,13 +3,17 @@
 import React, { useEffect, useRef } from 'react';
 
 export default function Hero({ isReady = true }) {
-  const videoRef = useRef(null);
+  const desktopVideoRef = useRef(null);
+  const mobileVideoRef = useRef(null);
 
   useEffect(() => {
-    if (isReady && videoRef.current) {
-      videoRef.current.currentTime = 0;
-      videoRef.current.play().catch(() => {});
-    }
+    if (!isReady) return;
+    [desktopVideoRef.current, mobileVideoRef.current].forEach((vid) => {
+      if (vid) {
+        vid.currentTime = 0;
+        vid.play().catch(() => {});
+      }
+    });
   }, [isReady]);
 
   return (
@@ -19,14 +23,26 @@ export default function Hero({ isReady = true }) {
     >
       {/* Framed Video Container with Rounded Top Corners */}
       <div className="relative w-full h-full overflow-hidden rounded-t-2xl sm:rounded-t-[24px] bg-[#0a0a09]">
+        {/* Desktop Hero Video */}
         <video
-          ref={videoRef}
+          ref={desktopVideoRef}
           src="/hero_loop.mp4"
           muted
           loop
           playsInline
           preload="auto"
-          className="w-full h-full block object-cover pointer-events-none"
+          className="hidden md:block w-full h-full object-cover pointer-events-none"
+        />
+
+        {/* Mobile Hero Video */}
+        <video
+          ref={mobileVideoRef}
+          src="/hero_mobile.mp4"
+          muted
+          loop
+          playsInline
+          preload="auto"
+          className="block md:hidden w-full h-full object-cover pointer-events-none"
         />
 
         {/* Subtle luxury scroll indicator */}
