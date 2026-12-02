@@ -135,7 +135,7 @@ export default function CartDrawer() {
               {isCheckingOut ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Connecting to Shopify Checkout...</span>
+                  <span>Preparing Enquiry...</span>
                 </>
               ) : (
                 <>

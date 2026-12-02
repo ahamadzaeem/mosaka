@@ -1,14 +1,6 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import {
-  getShopifyProducts,
-  createShopifyCart,
-  addToShopifyCart,
-  updateShopifyCartLines,
-  removeFromShopifyCart,
-  getShopifyCart,
-} from '../lib/shopify';
 
 const CartContext = createContext();
 

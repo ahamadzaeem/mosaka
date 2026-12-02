@@ -249,7 +249,7 @@ function ShopPageContent() {
               autoFocus
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search Shopify catalog by name, material, or finish..."
+              placeholder="Search catalog by name, material, or finish..."
               className="w-full bg-transparent text-sm outline-none placeholder:text-[#887d6d] text-white"
             />
             {search && (
@@ -351,7 +351,7 @@ function ShopPageContent() {
               {category === 'All Products' ? 'Discover' : category}
             </h2>
             <span className="text-xs text-[#a99b85] tracking-wider uppercase">
-              {productsLoading ? 'Syncing with Shopify...' : `${filteredProducts.length} Products`}
+              {productsLoading ? 'Loading products...' : `${filteredProducts.length} Products`}
             </span>
           </div>
 

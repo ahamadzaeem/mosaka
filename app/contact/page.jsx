@@ -233,3 +233,4 @@ export default function ContactPage() {
     </CartProvider>
   );
 }
+
