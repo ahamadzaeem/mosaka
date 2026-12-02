@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
-  const products = readProducts();
+  const products = await readProducts();
   const product = products.find((p) => p.slug === resolvedParams?.slug) || null;
 
   if (!product) {
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ProductPage({ params }) {
   const resolvedParams = await params;
-  const products = readProducts();
+  const products = await readProducts();
   const product = products.find((p) => p.slug === resolvedParams?.slug) || null;
 
   if (!product) {

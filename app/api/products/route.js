@@ -1,17 +1,17 @@
 import { NextResponse } from 'next/server';
-import { readProducts, writeProducts, slugify } from '../../../lib/productsStore';
+import { readProducts, createProduct, slugify } from '../../../lib/productsStore';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  const products = readProducts();
+  const products = await readProducts();
   return NextResponse.json({ products });
 }
 
 export async function POST(request) {
   try {
     const body = await request.json();
-    const products = readProducts();
+    const products = await readProducts();
 
     const name = String(body.name || '').trim();
     if (!name) {
@@ -55,12 +55,9 @@ export async function POST(request) {
       buyLinks,
     };
 
-    products.unshift(newProduct);
-    writeProducts(products);
-
-    return NextResponse.json({ product: newProduct }, { status: 201 });
+    const created = await createProduct(newProduct);
+    return NextResponse.json({ product: created }, { status: 201 });
   } catch (err) {
     return NextResponse.json({ error: err.message || 'Failed to create product' }, { status: 500 });
   }
 }
-
