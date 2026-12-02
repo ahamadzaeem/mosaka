@@ -1,12 +1,15 @@
+import { cache } from 'react';
 import { readProductBySlug } from '../../../lib/productsStore';
 import ProductDetailClient from './ProductDetailClient';
 import { notFound } from 'next/navigation';
 
 export const dynamic = 'force-dynamic';
 
+const getCachedProduct = cache(async (slug) => readProductBySlug(slug));
+
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
-  const product = await readProductBySlug(resolvedParams?.slug);
+  const product = await getCachedProduct(resolvedParams?.slug);
 
   if (!product) {
     return {
@@ -30,7 +33,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ProductPage({ params }) {
   const resolvedParams = await params;
-  const product = await readProductBySlug(resolvedParams?.slug);
+  const product = await getCachedProduct(resolvedParams?.slug);
 
   if (!product) {
     notFound();
