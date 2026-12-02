@@ -17,10 +17,39 @@ function ContactContent() {
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setErrorMsg('');
+
+    try {
+      const payload = new FormData();
+      payload.append('access_key', '8c9b2644-cb82-4fa6-859d-174badc0dcc6');
+      payload.append('name', formData.name);
+      payload.append('email', formData.email);
+      payload.append('phone', formData.phone);
+      payload.append('role', formData.role);
+      payload.append('message', formData.message);
+
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: payload,
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        setSubmitted(true);
+      } else {
+        setErrorMsg(data.message || 'Something went wrong. Please try again.');
+      }
+    } catch {
+      setErrorMsg('Network error. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -209,11 +238,16 @@ function ContactContent() {
                     />
                   </div>
 
+                  {errorMsg && (
+                    <p className="text-xs text-red-400">{errorMsg}</p>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-gold-400 hover:bg-gold-300 text-stone-950 font-semibold text-xs uppercase tracking-[0.2em] rounded transition-colors"
+                    disabled={submitting}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-gold-400 hover:bg-gold-300 text-stone-950 font-semibold text-xs uppercase tracking-[0.2em] rounded transition-colors disabled:opacity-50"
                   >
-                    <span>Send Enquiry</span>
+                    <span>{submitting ? 'Sending...' : 'Send Enquiry'}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </button>
                 </form>
