@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCart } from '../context/CartContext';
-import { Search, ShoppingBag, ChevronDown, Menu, X } from 'lucide-react';
+import { Search, ShoppingBag, ChevronDown, Menu, X, Download } from 'lucide-react';
 
 export default function Navbar() {
   const { cartCount, setIsCartOpen, setIsSearchOpen, openEnquiry } = useCart();
@@ -108,8 +108,19 @@ export default function Navbar() {
 
         {/* Right Wings: Navigation Links & Actions */}
         <div className="flex items-center gap-5 sm:gap-7 lg:gap-8 z-10">
-          {/* Icons: Search */}
+          {/* Icons: Catalogue Download & Search */}
           <div className="flex items-center gap-3 sm:gap-4">
+            <a
+              href="/mosaka-catalogue.pdf"
+              download="MOSAKA-Catalogue.pdf"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-white/25 hover:border-gold-300 text-stone-200 hover:text-gold-300 text-[10px] sm:text-xs uppercase tracking-[0.18em] font-medium transition-colors drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
+              title="Download Catalogue"
+              aria-label="Download Catalogue"
+            >
+              <Download className="w-3.5 h-3.5 stroke-[2]" />
+              <span className="hidden sm:inline">Catalogue</span>
+            </a>
+
             <button
               onClick={() => setIsSearchOpen(true)}
               className="p-1.5 text-stone-200 hover:text-white transition-colors drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
