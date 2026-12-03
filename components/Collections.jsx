@@ -82,8 +82,9 @@ export default function Collections() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 20%',
-            end: 'top -35%',
+            start: 'top top',
+            end: '+=900',
+            pin: true,
             scrub: 1,
             invalidateOnRefresh: true,
           },
@@ -317,10 +318,10 @@ export default function Collections() {
                 key={item.id}
                 onClick={() => router.push(`/shop?category=${encodeURIComponent(item.categoryParam)}`)}
                 style={{ zIndex: 30 - index * 10 }}
-                className="collection-col-item group cursor-pointer flex flex-col p-5 sm:p-6 rounded-xl bg-[#0e0d0b] border border-white/[0.08] hover:border-gold-400/35 hover:bg-[#141210] transition-colors duration-500 shadow-[0_24px_60px_rgba(0,0,0,0.9)] hover:shadow-[0_0_35px_rgba(200,169,110,0.16)] will-change-transform"
+                className="collection-col-item group cursor-pointer flex flex-col p-6 sm:p-8 rounded-xl bg-[#0e0d0b] border border-white/[0.08] hover:border-gold-400/35 hover:bg-[#141210] transition-colors duration-500 shadow-[0_24px_60px_rgba(0,0,0,0.9)] hover:shadow-[0_0_35px_rgba(200,169,110,0.16)] will-change-transform"
               >
                 {/* Full-width Image Container */}
-                <div className="relative w-full aspect-[1.45/1] overflow-hidden bg-[#0d0c0b] rounded-[4px] mb-6 shadow-md">
+                <div className="relative w-full aspect-[1.2/1] overflow-hidden bg-[#0d0c0b] rounded-[4px] mb-6 shadow-md">
                   <img
                     src={item.image}
                     alt={item.title}
