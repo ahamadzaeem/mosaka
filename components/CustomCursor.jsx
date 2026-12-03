@@ -76,13 +76,18 @@ export default function CustomCursor() {
       />
       <div
         ref={ringRef}
-        className={`fixed top-0 left-0 rounded-full border pointer-events-none z-[99998] transition-[width,height,margin,border-color,background-color] duration-300 ease-out flex items-center justify-center ${
-          isHovered
-            ? 'w-12 h-12 -ml-6 -mt-6 border-gold-400/80 bg-gold-400/10'
-            : 'w-8 h-8 -ml-4 -mt-4 border-gold-400/35 bg-transparent'
+        className={`fixed top-0 left-0 pointer-events-none z-[99998] transition-transform duration-200 ease-out flex items-center justify-center ${
+          isHovered ? 'w-12 h-8 -ml-6 -mt-4 scale-110' : 'w-10 h-7 -ml-5 -mt-3.5'
         }`}
         style={{ willChange: 'transform' }}
-      />
+      >
+        <img
+          src="/images/basin_cursor.png"
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.6)]"
+        />
+      </div>
     </>
   );
 }
