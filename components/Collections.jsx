@@ -82,7 +82,7 @@ export default function Collections() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 75%',
+            start: 'top 50%',
             toggleActions: 'play none none reverse',
             invalidateOnRefresh: true,
           },
