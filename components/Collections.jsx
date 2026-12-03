@@ -82,10 +82,8 @@ export default function Collections() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top top',
-            end: '+=900',
-            pin: true,
-            scrub: 1,
+            start: 'top 75%',
+            toggleActions: 'play none none reverse',
             invalidateOnRefresh: true,
           },
         });
@@ -110,8 +108,8 @@ export default function Collections() {
               scale: 1,
               rotation: 0,
               zIndex: 40 - index * 10,
-              duration: 0.85,
-              ease: 'power2.inOut',
+              duration: 0.45,
+              ease: 'power3.out',
             },
             0
           );
@@ -172,8 +170,8 @@ export default function Collections() {
               scale: 1,
               rotation: 0,
               zIndex: 40 - index * 10,
-              duration: 0.85,
-              ease: 'power2.inOut',
+              duration: 0.45,
+              ease: 'power3.out',
             },
             0
           );

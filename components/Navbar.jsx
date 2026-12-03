@@ -81,7 +81,7 @@ export default function Navbar() {
         {/* ============================================================== */}
         {/* CENTER WHITE NOTCH: Bleeds directly from the top white border  */}
         {/* ============================================================== */}
-        <div className="absolute left-1/2 -translate-x-1/2 top-0 z-20 w-[230px] sm:w-[270px] md:w-[300px] h-14 sm:h-16">
+        <div className="absolute left-1/2 -translate-x-1/2 top-0 z-20 w-[180px] sm:w-[270px] md:w-[300px] h-14 sm:h-16">
           <svg
             viewBox="0 0 220 56"
             preserveAspectRatio="none"

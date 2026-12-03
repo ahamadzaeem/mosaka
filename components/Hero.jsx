@@ -114,7 +114,7 @@ export default function Hero({ isReady = true }) {
           rel="noopener noreferrer"
           aria-label="WhatsApp MOSAKA"
           title="WhatsApp +971 50 438 3675"
-          className="w-10 h-10 rounded-full bg-[#0a0a09]/80 backdrop-blur-md border border-white/20 hover:border-gold-400 text-white hover:text-gold-300 flex items-center justify-center shadow-lg transition-all"
+          className="w-10 h-10 rounded-full bg-[#25D366] hover:bg-[#20bd5a] border border-[#25D366] text-white flex items-center justify-center shadow-lg transition-all"
         >
           <MessageCircle className="w-4 h-4" />
         </a>
