@@ -38,6 +38,9 @@ export default function WoodBasinsVideos() {
             >
               <video
                 src={v.src}
+                autoPlay
+                muted
+                loop
                 controls
                 playsInline
                 preload="metadata"
@@ -50,3 +53,4 @@ export default function WoodBasinsVideos() {
     </section>
   );
 }
+
