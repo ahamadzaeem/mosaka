@@ -10,6 +10,7 @@ import CustomCursor from '../components/CustomCursor';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import Collections from '../components/Collections';
+import WoodBasinsVideos from '../components/WoodBasinsVideos';
 import AboutSection from '../components/AboutSection';
 import FeaturedPieces from '../components/FeaturedPieces';
 import CompleteTheSpace from '../components/CompleteTheSpace';
@@ -70,6 +71,7 @@ function PageContent() {
       <main>
         <Hero isReady={!isLoading} />
         <Collections />
+        <WoodBasinsVideos />
         <AboutSection />
         <FeaturedPieces />
         <CompleteTheSpace />
