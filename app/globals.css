@@ -75,10 +75,3 @@ html.lenis, html.lenis body {
   animation: pulseGlow 3s infinite ease-in-out;
 }
 
-
-@media (pointer: fine) {
-  *, *::before, *::after {
-    cursor: none !important;
-  }
-}
-
