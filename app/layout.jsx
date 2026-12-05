@@ -28,7 +28,8 @@ export const metadata = {
       'Sculptural bathware for contemporary living. Hand-carved teak basins, designer taps, and refined bathroom accessories.',
   },
   icons: {
-    icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90" fill="%23d4b47d">M</text></svg>',
+    icon: '/images/mosaka_logo.png',
+    apple: '/images/mosaka_logo.png',
   },
 };
 
