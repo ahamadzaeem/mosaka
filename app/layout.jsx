@@ -2,9 +2,31 @@ import './globals.css';
 import Providers from '../components/Providers';
 
 export const metadata = {
+  metadataBase: new URL('https://www.mosaka.ae'),
   title: 'MOSAKA BATHWARE | Where Elements Become Art',
   description:
-    'Sculptural bathware for contemporary living. Hand-carved live edge teak basins, distinctive designer taps, and refined classical accessories. Dubai, United Arab Emirates.',
+    'Sculptural bathware for contemporary living. Hand-carved live edge teak basins, distinctive designer taps, and refined classical accessories. United Arab Emirates.',
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: 'MOSAKA BATHWARE | Where Elements Become Art',
+    description:
+      'Sculptural bathware for contemporary living. Hand-carved teak basins, designer taps, and refined bathroom accessories.',
+    url: 'https://www.mosaka.ae',
+    siteName: 'MOSAKA BATHWARE',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'MOSAKA BATHWARE | Where Elements Become Art',
+    description:
+      'Sculptural bathware for contemporary living. Hand-carved teak basins, designer taps, and refined bathroom accessories.',
+  },
   icons: {
     icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90" fill="%23d4b47d">M</text></svg>',
   },
