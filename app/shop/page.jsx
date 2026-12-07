@@ -765,7 +765,7 @@ function ShopPageContent() {
             <h2 className="font-serif text-3xl tracking-[0.2em] text-[#f2eee6]">MOSAKA</h2>
             <p className="mt-1 text-[9px] uppercase tracking-[0.55em] text-[#a99a83]">BATHWARE</p>
             <p className="mt-5 max-w-xs text-xs leading-relaxed text-[#a99b85] font-light">
-              Where Elements Become Art. Sculptural forms and refined materials for exceptional spaces. Dubai, United Arab Emirates.
+              Distinctive by Design. For Spaces That Deserve More. Sculptural forms and refined materials for exceptional spaces. United Arab Emirates.
             </p>
           </div>
 
